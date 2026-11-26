@@ -3,10 +3,11 @@
   width: 100%;
   background-color: #000000;
   color: #ffffff;
-  padding: clamp(80px, 10vh, 130px) 0 clamp(70px, 8vh, 110px) 0;
+  padding: 150px 0;
   box-sizing: border-box;
   overflow: hidden;
   z-index: 5;
+  border: none;
   border-bottom: none;
 }
 
@@ -105,7 +106,8 @@
 ======================================================= */
 .about-counter-row {
   width: 100%;
-  border-top: none;
+  border: none !important;
+  border-top: none !important;
   padding-top: clamp(20px, 3vh, 32px);
   box-sizing: border-box;
 }
@@ -117,6 +119,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  border: none !important;
 }
 
 .about-counter-card {
@@ -126,7 +129,8 @@
   justify-content: flex-start;
   padding: 20px clamp(16px, 2.2vw, 36px);
   border-right: 1px solid rgba(255, 255, 255, 0.12);
-  border-bottom: none;
+  border-top: none !important;
+  border-bottom: none !important;
   box-sizing: border-box;
   transition: transform 0.3s ease;
 }
@@ -187,6 +191,10 @@
    Responsive Breakpoints
 ======================================================= */
 @media (max-width: 1024px) {
+  .about-scroll-section {
+    padding: 120px 0;
+  }
+
   .about-first-row {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -217,13 +225,14 @@
 
   .about-counter-card:nth-child(1),
   .about-counter-card:nth-child(2) {
-    border-bottom: none;
+    border-bottom: none !important;
+    border-top: none !important;
   }
 }
 
 @media (max-width: 640px) {
   .about-scroll-section {
-    padding: 60px 0 50px 0;
+    padding: 100px 0;
   }
 
   .about-first-row {
@@ -245,9 +254,11 @@
     padding: 16px 0;
     border-right: none !important;
     border-bottom: none !important;
+    border-top: none !important;
   }
 
   .about-counter-card:last-child {
     border-bottom: none !important;
+    border-top: none !important;
   }
 }
