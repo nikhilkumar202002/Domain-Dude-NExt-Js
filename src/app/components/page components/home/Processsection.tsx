@@ -23,36 +23,41 @@ type Step = {
 
 const steps: Step[] = [
   {
-    title: "Discovery call",
-    text: "A free, no-obligation call about your business, your audience, your goals and your budget.",
-    pills: ["Free call", "Goals", "Budget"],
-    icon: "M4.5 5.5h15v10h-8l-4 3.5v-3.5h-3z",
+    title: "Let's talk",
+    text: "We get to know you over a quick chat: your business, the customers you want to reach and what success looks like for you.",
+    pills: ["Consultation", "Goals", "Audience"],
+    // two speech bubbles
+    icon: "M3.5 4.5h11v7.5h-5.5l-3 2.5v-2.5h-2.5z M17.5 8.5h3v7.5h-1.5v2.5l-3-2.5h-5v-1.5",
   },
   {
-    title: "Strategy & proposal",
-    text: "We map out what gets built, when, and for how much. You get a clear proposal before any work starts.",
-    pills: ["Scope", "Timeline", "Proposal"],
-    icon: "M5 3.5H19V20.5H5Z M8.5 10l1.4 1.4L13 8.5 M8 15h8 M8 17.5h5",
+    title: "Research & plan",
+    text: "We dig into your market and competitors, then turn it into a roadmap with clear milestones and a transparent quote.",
+    pills: ["Market research", "Roadmap", "Quote"],
+    // magnifying glass
+    icon: "M10.5 3.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13z M15.5 15.5L20.5 20.5 M7.5 10.5h6",
   },
   {
-    title: "Design",
-    text: "Wireframes first, then the full brand and UI design. You review and give feedback before anything is built.",
-    pills: ["Wireframes", "UI design", "Feedback"],
-    icon: "M3.5 4.5H10.5V11.5H3.5Z M3.5 14H10.5V19.5H3.5Z M13.5 4.5H20.5V19.5H13.5Z",
-    link: { href: "/our-services", label: "Our design services" },
+    title: "Craft the look",
+    text: "Moodboards, brand direction and pixel-perfect screens, shaped together with you until every detail feels right.",
+    pills: ["Moodboards", "Branding", "UI / UX"],
+    // pen
+    icon: "M4 20l1.5-5L15.5 5l3.5 3.5-10 10z M13.5 7l3.5 3.5 M4 20l5-1.5",
+    link: { href: "/our-services", label: "Explore our design work" },
   },
   {
-    title: "Develop",
-    text: "We build it to match the design: fast, responsive and SEO-ready, tested on phone, tablet and desktop.",
-    pills: ["Frontend", "Backend", "Testing"],
-    icon: "M9 8l-4 4 4 4M15 8l4 4-4 4",
-    link: { href: "/our-services", label: "Our development services" },
+    title: "Build & test",
+    text: "Our developers bring the designs to life as a fast, responsive, search-friendly site, checked page by page on every screen size.",
+    pills: ["Development", "SEO setup", "QA"],
+    // browser window with a check
+    icon: "M3.5 5H20.5V19H3.5Z M3.5 9h17 M9 14l2 2 4-4",
+    link: { href: "/our-services", label: "See how we build" },
   },
   {
-    title: "Launch & grow",
-    text: "Your site goes live and you get the keys. We stay on hand for support, SEO and marketing as you grow.",
-    pills: ["Launch", "Support", "Growth"],
-    icon: "M12 2.5c3.2 2.6 4.8 6 4.8 10.2l-2.3 3.8h-5l-2.3-3.8C7.2 8.5 8.8 5.1 12 2.5Z M10.5 9.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0 M9.5 16.5L7 20 M14.5 16.5L17 20 M12 18v3.5",
+    title: "Go live & grow",
+    text: "We launch, walk you through everything and keep improving with support, analytics and marketing that bring in results.",
+    pills: ["Launch", "Analytics", "Marketing"],
+    // rising chart
+    icon: "M4 20h16 M6.5 20v-4 M11 20v-7 M15.5 20v-10 M5 11l5-4 3.5 2.5L19 4 M16 4h3v3",
   },
 ];
 
@@ -358,9 +363,9 @@ const Processsection = () => {
       <div className="pdl-stage">
         <div className="pdl-grain" aria-hidden="true" />
         <div className="container pdl-top">
-          <span className="pdl-eyebrow">How it works</span>
+          <span className="pdl-eyebrow">How we work</span>
           <h2 className="pdl-heading" id="pdl-title">
-            From first call to launch.
+            Five steps from idea to impact.
           </h2>
           <span className="pdl-counter">
             <b data-pdl-index>01</b> / {pad(steps.length)}

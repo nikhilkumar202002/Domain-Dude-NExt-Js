@@ -10,11 +10,6 @@ import "./Aboutsection.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/* -------------------------------------------------------
-   Content
-------------------------------------------------------- */
-// The statement: plain words light up in reading order as it scrolls past;
-// words in the accent part light up in brand blue.
 const statementLead =
   "Every brand deserves to be remembered. We plan, design and build websites, brands and digital products.";
 const statementAccent = "One team from first idea to launch,";
@@ -98,9 +93,7 @@ const services = [
   "Maintenance",
 ];
 
-/* -------------------------------------------------------
-   Helpers
-------------------------------------------------------- */
+
 const splitWords = (text: string, accent = false, startKey = 0) =>
   text.split(/\s+/).filter(Boolean).map((word, i) => (
     <React.Fragment key={startKey + i}>
@@ -108,9 +101,7 @@ const splitWords = (text: string, accent = false, startKey = 0) =>
     </React.Fragment>
   ));
 
-/* -------------------------------------------------------
-   Section
-------------------------------------------------------- */
+
 const Aboutsection = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
   const statementRef = useRef<HTMLParagraphElement | null>(null);
@@ -131,8 +122,6 @@ const Aboutsection = () => {
 
       section.classList.add("is-ready");
 
-      // 1. Statement sweep: words light up in reading order while the
-      // paragraph moves from 85% down the screen to 35%.
       let lastLit = -1;
       ScrollTrigger.create({
         trigger: statement,
