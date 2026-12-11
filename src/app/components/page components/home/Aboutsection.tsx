@@ -5,7 +5,6 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
 import { GoArrowUpRight } from "react-icons/go";
 import "./Aboutsection.css";
 
@@ -14,388 +13,262 @@ gsap.registerPlugin(ScrollTrigger);
 /* -------------------------------------------------------
    Content
 ------------------------------------------------------- */
-type Token =
-  | { type: "word"; text: string; accent?: "blue" | "script" }
-  | { type: "pill" };
+// The statement: plain words light up in reading order as it scrolls past;
+// words in the accent part light up in brand blue.
+const statementLead =
+  "Every brand deserves to be remembered. We plan, design and build websites, brands and digital products.";
+const statementAccent = "One team from first idea to launch,";
+const statementTail = "so nothing gets lost along the way.";
 
-const statement: Token[] = [
-  { type: "word", text: "We" },
-  { type: "word", text: "are" },
-  { type: "word", text: "a" },
-  { type: "word", text: "creative" },
-  { type: "word", text: "digital" },
-  { type: "word", text: "studio" },
-  { type: "pill" },
-  { type: "word", text: "building" },
-  { type: "word", text: "brands,", accent: "blue" },
-  { type: "word", text: "websites", accent: "blue" },
-  { type: "word", text: "&" },
-  { type: "word", text: "products", accent: "blue" },
-  { type: "word", text: "people" },
-  { type: "word", text: "love", accent: "script" },
-  { type: "word", text: "to" },
-  { type: "word", text: "remember." },
+const team = [
+  { src: "/Teams/jithin.jpg", alt: "" },
+  { src: "/Teams/jinson.jpg", alt: "" },
+  { src: "/Teams/devan.jpg", alt: "" },
+  { src: "/Teams/jasmin.jpg", alt: "" },
 ];
 
-const headingLines = ["Strategy, design & code —", "crafted under one roof."];
+type Card = { no: string; title: string; soft: string; text: string; art: React.ReactNode };
 
-const pillars = [
-  { no: "01", title: "Strategy", desc: "Clear goals, sharp positioning." },
-  { no: "02", title: "Design", desc: "Interfaces with character." },
-  { no: "03", title: "Development", desc: "Fast, scalable, built to grow." },
+const cards: Card[] = [
+  {
+    no: "01",
+    title: "Strategy.",
+    soft: "Planned before it's built.",
+    text: "We start with your goals, your audience and your market, so every page has a job to do.",
+    art: (
+      <>
+        <circle cx="24" cy="24" r="18" />
+        <circle cx="24" cy="24" r="10" />
+        <path d="M24 24l12-12M30 12h6v6" />
+      </>
+    ),
+  },
+  {
+    no: "02",
+    title: "Brand & UI design.",
+    soft: "Interfaces with character.",
+    text: "Clear flows and a look that's unmistakably yours, on phone, tablet and desktop.",
+    art: (
+      <>
+        <rect x="4" y="8" width="30" height="22" rx="3" />
+        <rect x="30" y="18" width="14" height="24" rx="3" />
+        <path d="M12 38h14M19 30v8" />
+      </>
+    ),
+  },
+  {
+    no: "03",
+    title: "Development.",
+    soft: "Fast, secure, built to grow.",
+    text: "Modern code that loads fast, ranks well and stays easy to update long after launch.",
+    art: (
+      <>
+        <path d="M16 14L6 24l10 10" />
+        <path d="M32 14l10 10-10 10" />
+        <path d="M27 8l-6 32" />
+      </>
+    ),
+  },
+  {
+    no: "04",
+    title: "SEO & growth.",
+    soft: "Found by the right people.",
+    text: "Search, analytics and campaigns that turn visitors into customers, month after month.",
+    art: (
+      <>
+        <path d="M6 40h36" />
+        <path d="M8 32l10-10 8 8 14-16" />
+        <path d="M32 14h8v8" />
+      </>
+    ),
+  },
 ];
 
-const VIDEO_SRC = "/videos/domaindude-video.mp4";
+const services = [
+  "Web Design",
+  "Web Development",
+  "Branding",
+  "UI / UX",
+  "E-commerce",
+  "SEO",
+  "Social Media",
+  "Performance Marketing",
+  "Content",
+  "Domains & Hosting",
+  "Maintenance",
+];
 
 /* -------------------------------------------------------
-   Framer: magnetic CTA
+   Helpers
 ------------------------------------------------------- */
-const MagneticCta: React.FC<{ href: string; label: string }> = ({ href, label }) => {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 220, damping: 18, mass: 0.4 });
-  const sy = useSpring(y, { stiffness: 220, damping: 18, mass: 0.4 });
-
-  const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    x.set((e.clientX - (r.left + r.width / 2)) * 0.35);
-    y.set((e.clientY - (r.top + r.height / 2)) * 0.35);
-  };
-  const reset = () => {
-    x.set(0);
-    y.set(0);
-  };
-
-  return (
-    <motion.div
-      className="abx-cta-magnet"
-      style={{ x: sx, y: sy }}
-      onMouseMove={onMove}
-      onMouseLeave={reset}
-    >
-      <Link href={href} className="abx-cta">
-        <motion.span
-          className="abx-cta-fill"
-          initial={{ scale: 0 }}
-          whileHover={{ scale: 1 }}
-          transition={{ type: "spring", stiffness: 260, damping: 24 }}
-        />
-        <span className="abx-cta-label">{label}</span>
-        <span className="abx-cta-icon">
-          <GoArrowUpRight />
-        </span>
-      </Link>
-    </motion.div>
-  );
-};
-
-/* -------------------------------------------------------
-   Framer: rotating badge
-------------------------------------------------------- */
-const RotatingBadge = () => {
-  const text = "SCROLL TO EXPLORE • DOMAIN DUDE • ";
-  return (
-    <div className="abx-badge" aria-hidden="true">
-      <motion.svg
-        viewBox="0 0 120 120"
-        className="abx-badge-ring"
-        animate={{ rotate: 360 }}
-        transition={{ repeat: Infinity, ease: "linear", duration: 14 }}
-      >
-        <defs>
-          <path id="abx-circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" />
-        </defs>
-        <text>
-          <textPath href="#abx-circle" textLength="289">
-            {text}
-          </textPath>
-        </text>
-      </motion.svg>
-      <motion.span
-        className="abx-badge-arrow"
-        animate={{ y: [0, 6, 0] }}
-        transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
-      >
-        ↓
-      </motion.span>
-    </div>
-  );
-};
+const splitWords = (text: string, accent = false, startKey = 0) =>
+  text.split(/\s+/).filter(Boolean).map((word, i) => (
+    <React.Fragment key={startKey + i}>
+      <span className={`dda-w${accent ? " dda-w--accent" : ""}`}>{word}</span>{" "}
+    </React.Fragment>
+  ));
 
 /* -------------------------------------------------------
    Section
 ------------------------------------------------------- */
 const Aboutsection = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const pinRef = useRef<HTMLDivElement | null>(null);
-  const pillRef = useRef<HTMLSpanElement | null>(null);
-  const revealRef = useRef<HTMLDivElement | null>(null);
+  const statementRef = useRef<HTMLParagraphElement | null>(null);
 
   useGSAP(
     () => {
-      const q = gsap.utils.selector(sectionRef);
-      const words = q(".abx-word-inner");
-      const mm = gsap.matchMedia();
+      const section = sectionRef.current!;
+      const statement = statementRef.current!;
+      const words = Array.from(statement.querySelectorAll<HTMLElement>(".dda-w"));
+      const revealables = Array.from(section.querySelectorAll<HTMLElement>("[data-reveal]"));
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      /* ---------- Desktop / tablet: pinned scroll story ---------- */
-      mm.add(
-        "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
-        () => {
-          const pin = pinRef.current!;
-          const pill = pillRef.current!;
-          const reveal = revealRef.current!;
+      if (reduced) {
+        words.forEach((w) => w.classList.add("is-lit"));
+        revealables.forEach((el) => el.classList.add("is-in"));
+        return;
+      }
 
-          // Clip-path geometry, measured relative to the pinned stage
-          const box = { t: 0, r: 0, b: 0, l: 0, rad: 999 };
-          const applyClip = () => {
-            reveal.style.clipPath = `inset(${box.t}px ${box.r}px ${box.b}px ${box.l}px round ${box.rad}px)`;
-          };
-          const pillInset = () => {
-            const s = pin.getBoundingClientRect();
-            const p = pill.getBoundingClientRect();
-            return {
-              t: p.top - s.top,
-              r: s.right - p.right,
-              b: s.bottom - p.bottom,
-              l: p.left - s.left,
-              w: p.width,
-            };
-          };
+      section.classList.add("is-ready");
 
-          const pillIndex = statement.findIndex((t) => t.type === "pill");
-          const wordStagger = 0.18;
-
-          const tl = gsap.timeline({
-            defaults: { ease: "none" },
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top top",
-              end: () => `+=${window.innerHeight * 3.4}`,
-              pin: pin,
-              scrub: 1,
-              anticipatePin: 1,
-              invalidateOnRefresh: true,
-              onRefresh: applyClip,
-              onUpdate: applyClip,
-            },
-          });
-
-          // 1. word-by-word statement reveal
-          tl.fromTo(
-            words,
-            { opacity: 0.12, yPercent: 35 },
-            { opacity: 1, yPercent: 0, duration: 0.5, stagger: wordStagger, ease: "power1.out" },
-            0
-          );
-
-          // 1b. pill opens (from zero width at its centre) as the sentence reaches it
-          tl.fromTo(
-            box,
-            {
-              t: () => pillInset().t,
-              b: () => pillInset().b,
-              l: () => pillInset().l + pillInset().w / 2,
-              r: () => pillInset().r + pillInset().w / 2,
-              rad: 999,
-            },
-            {
-              t: () => pillInset().t,
-              b: () => pillInset().b,
-              l: () => pillInset().l,
-              r: () => pillInset().r,
-              duration: 0.6,
-              ease: "power2.out",
-              onUpdate: applyClip,
-            },
-            pillIndex * wordStagger
-          );
-
-          const wordsDone = words.length * wordStagger + 0.5;
-
-          // 2. pill → full-screen portal
-          tl.addLabel("portal", wordsDone + 0.3)
-            .to(box, { t: 0, r: 0, b: 0, l: 0, rad: 0, duration: 1.4, ease: "power2.inOut", onUpdate: applyClip }, "portal")
-            .fromTo(q(".abx-reveal-video"), { scale: 1.35 }, { scale: 1, duration: 1.4, ease: "power2.inOut" }, "portal")
-            .to(q(".abx-statement"), { scale: 0.9, opacity: 0, filter: "blur(8px)", duration: 1, ease: "power2.in" }, "portal")
-            .to(q(".abx-eyebrow, .abx-badge"), { opacity: 0, y: -30, duration: 0.6 }, "portal")
-            .fromTo(q(".abx-reveal-shade"), { opacity: 0 }, { opacity: 1, duration: 0.8 }, "portal+=0.9");
-
-          // 3. about content over the video
-          tl.addLabel("content", "portal+=1.2")
-            .fromTo(q(".abx-reveal-eyebrow"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }, "content")
-            .fromTo(
-              q(".abx-line-inner"),
-              { yPercent: 110, rotate: 3 },
-              { yPercent: 0, rotate: 0, duration: 0.7, stagger: 0.15, ease: "power3.out" },
-              "content+=0.1"
-            )
-            .fromTo(q(".abx-reveal-text"), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6 }, "content+=0.4")
-            .fromTo(
-              q(".abx-pillar"),
-              { opacity: 0, x: 60 },
-              { opacity: 1, x: 0, duration: 0.6, stagger: 0.15, ease: "power2.out" },
-              "content+=0.3"
-            )
-            .fromTo(q(".abx-pillar-line"), { scaleX: 0 }, { scaleX: 1, duration: 0.6, stagger: 0.15 }, "content+=0.4")
-            .fromTo(q(".abx-cta-wrap"), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5 }, "content+=0.8")
-            .to({}, { duration: 0.8 }); // hold before un-pinning
-
-          return () => {
-            reveal.style.clipPath = "";
-          };
-        }
-      );
-
-      /* ---------- Mobile: no pin, lighter reveals ---------- */
-      mm.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
-        gsap.fromTo(
-          words,
-          { opacity: 0.12, yPercent: 35 },
-          {
-            opacity: 1,
-            yPercent: 0,
-            stagger: 0.1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: q(".abx-statement")[0],
-              start: "top 85%",
-              end: "bottom 45%",
-              scrub: 1,
-            },
-          }
-        );
-
-        gsap.from(q(".abx-reveal"), {
-          clipPath: "inset(12% 12% 12% 12% round 32px)",
-          ease: "none",
-          scrollTrigger: { trigger: q(".abx-reveal")[0], start: "top 90%", end: "top 30%", scrub: 1 },
-        });
-
-        gsap.from(q(".abx-line-inner, .abx-reveal-text, .abx-pillar, .abx-cta-wrap"), {
-          yPercent: 40,
-          opacity: 0,
-          duration: 0.8,
-          stagger: 0.1,
-          ease: "power3.out",
-          scrollTrigger: { trigger: q(".abx-reveal-content")[0], start: "top 75%" },
-        });
+      // 1. Statement sweep: words light up in reading order while the
+      // paragraph moves from 85% down the screen to 35%.
+      let lastLit = -1;
+      ScrollTrigger.create({
+        trigger: statement,
+        start: "top 85%",
+        end: "bottom 35%",
+        onUpdate: (self) => {
+          const lit = Math.round(self.progress * words.length);
+          if (lit === lastLit) return;
+          lastLit = lit;
+          words.forEach((w, i) => w.classList.toggle("is-lit", i < lit));
+        },
       });
+
+      // 2. Cards fade up once, staggered by --d, and their line art draws in.
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-in");
+            io.unobserve(entry.target);
+          });
+        },
+        { rootMargin: "0px 0px -12% 0px", threshold: 0.05 }
+      );
+      revealables.forEach((el) => io.observe(el));
+
+      return () => io.disconnect();
     },
     { scope: sectionRef }
   );
 
-  let wordKey = 0;
-
   return (
-    <section className="abx about-scroll-section" id="about-section" ref={sectionRef} aria-labelledby="abx-title">
-      <div className="abx-pin" ref={pinRef}>
-        <div className="abx-grid-bg" aria-hidden="true" />
-        <div className="abx-glow" aria-hidden="true" />
+    <section
+      className="dda about-scroll-section"
+      id="about-section"
+      ref={sectionRef}
+      aria-labelledby="dda-title"
+    >
+      <div className="dda-grain" aria-hidden="true" />
+      <div className="container dda-shell">
+        <span className="dda-eyebrow">About Domain Dude</span>
+        <h2 className="sr-only" id="dda-title">
+          About Domain Dude
+        </h2>
 
-        {/* ---------- Stage: statement ---------- */}
-        <div className="container abx-stage">
-          <motion.div
-            className="abx-eyebrow"
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.6 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <span className="abx-dot" />
-            About Domain Dude
-            <motion.span
-              className="abx-eyebrow-line"
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            />
-          </motion.div>
+        <p className="dda-statement" ref={statementRef}>
+          {splitWords(statementLead, false, 0)}
+          {splitWords(statementAccent, true, 100)}
+          {splitWords(statementTail, false, 200)}
+        </p>
 
-          <h2 className="abx-statement" id="abx-title">
-            {statement.map((tok, i) =>
-              tok.type === "pill" ? (
-                <span key={`pill-${i}`} className="abx-pill" ref={pillRef} aria-hidden="true" />
-              ) : (
-                <span
-                  key={`w-${wordKey++}`}
-                  className={`abx-word${tok.accent ? ` abx-word--${tok.accent}` : ""}`}
-                >
-                  <span className="abx-word-inner">{tok.text}</span>
+        <div className="dda-bento">
+          {/* Lead card */}
+          <article className="dda-card dda-card--lead" data-reveal>
+            <div className="dda-avatars" role="img" aria-label="The Domain Dude team">
+              {team.map((m) => (
+                <span key={m.src} className="dda-avatar">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={m.src} alt={m.alt} width={128} height={128} loading="lazy" />
                 </span>
-              )
-            )}
-          </h2>
-
-          <RotatingBadge />
-        </div>
-
-        {/* ---------- Portal: video + about content ---------- */}
-        <div className="abx-reveal" ref={revealRef}>
-          <video
-            className="abx-reveal-video"
-            src={VIDEO_SRC}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            aria-hidden="true"
-          />
-          <div className="abx-reveal-shade" aria-hidden="true" />
-
-          <div className="container abx-reveal-content">
-            <div className="abx-reveal-left">
-              <span className="abx-reveal-eyebrow">( Who we are )</span>
-              <h3 className="abx-reveal-heading">
-                {headingLines.map((line) => (
-                  <span key={line} className="abx-line">
-                    <span className="abx-line-inner">{line}</span>
-                  </span>
-                ))}
-              </h3>
-              <p className="abx-reveal-text">
-                Domain Dude partners with ambitious businesses to plan, design and build digital
-                experiences that look sharp, load fast and drive real growth.
-              </p>
-              <div className="abx-cta-wrap">
-                <MagneticCta href="/about" label="More about us" />
-              </div>
-            </div>
-
-            <ul className="abx-pillars">
-              {pillars.map((p) => (
-                <li key={p.no} className="abx-pillar">
-                  <motion.div
-                    className="abx-pillar-inner"
-                    initial="rest"
-                    whileHover="hover"
-                    animate="rest"
-                  >
-                    <span className="abx-pillar-no">{p.no}</span>
-                    <div className="abx-pillar-body">
-                      <motion.h4
-                        className="abx-pillar-title"
-                        variants={{ rest: { x: 0 }, hover: { x: 10 } }}
-                        transition={{ type: "spring", stiffness: 300, damping: 22 }}
-                      >
-                        {p.title}
-                      </motion.h4>
-                      <p className="abx-pillar-desc">{p.desc}</p>
-                    </div>
-                    <motion.span
-                      className="abx-pillar-arrow"
-                      variants={{ rest: { rotate: 0, opacity: 0.4 }, hover: { rotate: 45, opacity: 1 } }}
-                      transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                    >
-                      <GoArrowUpRight />
-                    </motion.span>
-                  </motion.div>
-                  <span className="abx-pillar-line" />
-                </li>
               ))}
-            </ul>
-          </div>
+              <span className="dda-avatar dda-avatar--count">+</span>
+            </div>
+            <div className="dda-lead-copy">
+              <h3 className="dda-narrative">
+                One team.
+                <br />
+                <span className="dda-soft">From first idea to launch.</span>
+              </h3>
+              <p>
+                Domain Dude is a creative digital studio. You talk to the people who plan, design
+                and build your project, from the first call to the handover and beyond.
+              </p>
+            </div>
+            <div className="dda-foot">
+              <Link href="/about" className="dda-btn">
+                <span className="dda-btn-label">
+                  <span>More about us</span>
+                  <span aria-hidden="true">More about us</span>
+                </span>
+                <span className="dda-btn-arrow" aria-hidden="true">
+                  <GoArrowUpRight />
+                </span>
+              </Link>
+            </div>
+          </article>
+
+          {/* Numbered cards */}
+          {cards.map((c, i) => (
+            <article
+              key={c.no}
+              className="dda-card"
+              data-reveal
+              style={{ "--d": i + 1 } as React.CSSProperties}
+            >
+              <span className="dda-card-num">{c.no}</span>
+              <h3 className="dda-heading">
+                {c.title}
+                <br />
+                <span className="dda-soft">{c.soft}</span>
+              </h3>
+              <p>{c.text}</p>
+              <svg
+                className="dda-card-art"
+                viewBox="0 0 48 48"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                {c.art}
+              </svg>
+            </article>
+          ))}
+
+          {/* Full-width marquee card */}
+          <article className="dda-card dda-card--full" data-reveal>
+            <h3 className="dda-heading">
+              What we do.
+              <br />
+              <span className="dda-soft">Everything your brand needs online.</span>
+            </h3>
+            <div className="dda-marquee" aria-label="Our services">
+              {[0, 1].map((n) => (
+                <ul key={n} className="dda-marquee-track" aria-hidden={n === 1 ? true : undefined}>
+                  {services.map((s) => (
+                    <li key={s} className="dda-chip">
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </article>
         </div>
       </div>
     </section>

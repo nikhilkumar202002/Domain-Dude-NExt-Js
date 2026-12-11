@@ -3,6 +3,7 @@
 import Banner from "./components/page components/home/Banner"
 import ClientList from "./components/common/ClientList"
 import Aboutsection from "./components/page components/home/Aboutsection"
+import Processsection from "./components/page components/home/Processsection"
 // import Counter from "./components/common/Counter"
 import Servicesection from "./components/page components/home/Servicesection"
 import Portfolio from "./components/page components/home/Portfolio"
@@ -18,6 +19,7 @@ const Page = () => {
 
       <div id="main-flow" className="theme-transition-wrapper bg-black relative">
         <Aboutsection />
+        <Processsection />
         {/* <Counter /> */}
         <Portfolio />
         <Toolssection />

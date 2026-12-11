@@ -32,8 +32,22 @@ const Header = () => {
   const navRef = useRef<HTMLElement | null>(null);
   const [headerHeight, setHeaderHeight] = useState(77);
 
+  // Hide on scroll down, reveal on scroll up
+  const [isHidden, setIsHidden] = useState(false);
+  const lastScrollY = useRef(0);
+
   useEffect(() => {
     const handleScroll = () => {
+      const y = window.scrollY;
+      const delta = y - lastScrollY.current;
+      const navHeight = navRef.current?.offsetHeight || headerHeight || 77;
+      if (y <= navHeight) {
+        setIsHidden(false);
+      } else if (Math.abs(delta) > 4) {
+        setIsHidden(delta > 0);
+      }
+      if (Math.abs(delta) > 4 || y <= navHeight) lastScrollY.current = y;
+
       const isHome = pathname === "/" || pathname === "";
       if (isHome) {
         const aboutEl = document.querySelector(".about-scroll-section");
@@ -109,6 +123,8 @@ const Header = () => {
       <nav
         ref={navRef}
         className={`fixed top-0 left-0 w-full z-[100] flex justify-center transition-all duration-300 ${
+          isHidden && !megaMenuOpen && !isMenuOpen ? "-translate-y-full" : ""
+        } ${
           isScrolled || megaMenuOpen
             ? "bg-white shadow-[0_4px_24px_rgba(0,0,0,0.08)] pointer-events-auto"
             : "bg-transparent pointer-events-none"
