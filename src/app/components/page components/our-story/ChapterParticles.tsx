@@ -15,6 +15,7 @@ const PUSH = 5200;
 const SPRING = 0.05;
 const FRICTION = 0.9;
 const ACCENT_SHARE = 0.28;
+const EASE = 5;
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const smooth = (x: number) => {
@@ -96,6 +97,9 @@ const ChapterParticles = ({ icons }: Props) => {
     let H = 0;
     let colors: [string, string] = ["#0054ff", "#0daaff"];
     const pointer = { x: -9999, y: -9999 };
+    let flow = 0;
+    let arrive = 0;
+    let lastTime = 0;
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -118,16 +122,28 @@ const ChapterParticles = ({ icons }: Props) => {
       const line = vh * 0.55 - 32;
       const tops = chapters.map((c) => c.getBoundingClientRect().top - line);
 
-      let i0 = 0;
-      for (let i = 0; i <= LAST; i++) if (tops[i] <= 0) i0 = i;
-      const i1 = Math.min(i0 + 1, LAST);
-      let t = 0;
-      if (i1 !== i0) {
-        const span = tops[i1] - tops[i0];
-        const p = span > 0 ? -tops[i0] / span : 0;
-        t = clamp((p - 0.45) / 0.55, 0, 1);
+      let c0 = 0;
+      for (let i = 0; i <= LAST; i++) if (tops[i] <= 0) c0 = i;
+      let target = c0;
+      if (c0 < LAST) {
+        const span = tops[c0 + 1] - tops[c0];
+        const p = span > 0 ? -tops[c0] / span : 0;
+        target += clamp((p - 0.45) / 0.55, 0, 1);
       }
-      const arrive = smooth(1 + Math.min(0, -tops[0]) / (vh * 0.4));
+      const arriveTarget = smooth(1 + Math.min(0, -tops[0]) / (vh * 0.4));
+
+      const now = performance.now();
+      const dt = lastTime ? Math.min(0.1, (now - lastTime) / 1000) : 1;
+      lastTime = now;
+      const k = 1 - Math.exp(-EASE * dt);
+      if (Math.abs(target - flow) > 2) flow = target;
+      flow += (target - flow) * k;
+      if (Math.abs(target - flow) < 0.0005) flow = target;
+      arrive += (arriveTarget - arrive) * k;
+
+      const i0 = clamp(Math.floor(flow), 0, LAST);
+      const i1 = Math.min(i0 + 1, LAST);
+      const t = i1 === i0 ? 0 : flow - i0;
 
       const ra = anchors[i0]!.getBoundingClientRect();
       const rb = anchors[i1]!.getBoundingClientRect();
@@ -146,12 +162,12 @@ const ChapterParticles = ({ icons }: Props) => {
       const paths = [new Path2D(), new Path2D()];
 
       for (let i = 0; i < COUNT; i++) {
-        const k = smooth(t * (1 + STAGGER) - delay[i] * STAGGER);
-        const arc = Math.sin(Math.PI * k);
+        const e = smooth(t * (1 + STAGGER) - delay[i] * STAGGER);
+        const arc = Math.sin(Math.PI * e);
         const scatter = arc * Math.max(sa, sb) * 0.45 + (1 - arrive) * sa * 0.9;
-        const hx = ax + a[i * 2] * sa + (bx + b[i * 2] * sb - ax - a[i * 2] * sa) * k + burst[i * 2] * scatter;
+        const hx = ax + a[i * 2] * sa + (bx + b[i * 2] * sb - ax - a[i * 2] * sa) * e + burst[i * 2] * scatter;
         const hy =
-          ay + a[i * 2 + 1] * sa + (by + b[i * 2 + 1] * sb - ay - a[i * 2 + 1] * sa) * k +
+          ay + a[i * 2 + 1] * sa + (by + b[i * 2 + 1] * sb - ay - a[i * 2 + 1] * sa) * e +
           burst[i * 2 + 1] * scatter - arc * lift * (0.5 + delay[i]);
 
         const dx = hx + px[i] - pointer.x;
@@ -188,7 +204,10 @@ const ChapterParticles = ({ icons }: Props) => {
 
     const frame = () => {
       raf = 0;
-      if (!visible || !enabled()) return;
+      if (!visible || !enabled()) {
+        lastTime = 0;
+        return;
+      }
       draw();
       raf = requestAnimationFrame(frame);
     };

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import OurStoryBanner from "../components/page components/our-story/OurStoryBanner";
 import StoryTimeline from "../components/page components/our-story/StoryTimeline";
+import SmoothScrolling from "../components/common/SmoothScrolling";
 
 export const metadata: Metadata = {
   title: "Our Story | Domain Dude",
@@ -10,10 +11,10 @@ export const metadata: Metadata = {
 
 const page = () => {
   return (
-    <>
+    <SmoothScrolling>
       <OurStoryBanner />
       <StoryTimeline />
-    </>
+    </SmoothScrolling>
   );
 };
 
