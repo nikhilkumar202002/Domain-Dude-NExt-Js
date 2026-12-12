@@ -26,11 +26,9 @@ const Testimonial = () => {
   const [swiperRef, setSwiperRef] = useState<SwiperInstance | null>(null);
   const sectionRef = useRef(null);
   const contentRef = useRef(null);
-  // Ref for the header animation
   const headerRef = useRef<HTMLDivElement>(null);
   const shouldLoop = testimonials.length > 4;
 
-  // --- Helper: Split text into spans for animation ---
   const splitWords = (text: string) => {
     return text.split(" ").map((word, index) => (
       <span key={index} className="word-wrapper inline-block overflow-hidden align-top">
@@ -48,11 +46,9 @@ const Testimonial = () => {
         }
     });
 
-    // A. Animate "Stories of Satisfaction"
     tl.from(headerRef.current?.querySelector("h3") || null, {
         y: 20, opacity: 0, duration: 0.6, ease: "power2.out"
     })
-    // B. Animate Main Heading Words
     .from(headerRef.current?.querySelectorAll(".word-span") || [], {
         y: 50,
         opacity: 0,
@@ -83,7 +79,6 @@ const Testimonial = () => {
     <section id="testimonials" className="testimonial-section text-white py-20 relative z-10" ref={sectionRef}>
       <div ref={contentRef} className="testimonial-container relative z-20"> 
         
-        {/* Changed to standard div with ref for GSAP */}
         <div ref={headerRef} className="container testimonial-header mb-12">
              <h3 className="text-xl opacity-80 mb-2">Stories of Satisfaction</h3>
              <h2 className="text-4xl font-bold">

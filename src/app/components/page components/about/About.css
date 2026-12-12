@@ -30,7 +30,6 @@
 .bubble3 { 
     background: radial-gradient(circle, #97e5ff 0%, transparent 70%); 
 }
-/* 4. Noise Overlay */
 .noise {
     pointer-events: none;
     position: absolute;
@@ -77,7 +76,7 @@
 }
 .word-span {
     display: inline-block;
-    transform-origin: left bottom; /* For the rotation effect */
+    transform-origin: left bottom;
 }
 .about-banner-header p{
     font-size: 15px;
@@ -169,13 +168,12 @@
     animation: floatAbstract 6s ease-in-out infinite alternate;
 }
 
-/* Keyframes: Gentle Float & Rotate */
 @keyframes floatAbstract {
     0% {
         transform: translateY(0) rotate(0deg);
     }
     100% {
-        transform: translateY(15px) rotate(5deg); /* Moves down 15px and tilts */
+        transform: translateY(15px) rotate(5deg);
     }
 }
 .second-cards::before {
@@ -185,31 +183,28 @@
     left: 0;
     width: 100%;
     height: 100%;
-    border-radius: inherit; /* Inherits the 25px radius from parent */
+    border-radius: inherit;
     
-    /* THE GLOW LOGIC */
     background: radial-gradient(
         600px circle at var(--mouse-x) var(--mouse-y), 
-        rgba(255, 255, 255, 0.15), /* Inner Color: White with 15% opacity */
-        transparent 40%            /* Outer Edge: Fades to transparent */
+        rgba(255, 255, 255, 0.15),
+        transparent 40%
     );
     
-    opacity: 0; /* Hidden by default */
-    transition: opacity 0.3s ease; /* Smooth fade in */
-    z-index: 1; /* Sits above the background color */
-    pointer-events: none; /* CRITICAL: Allows you to click text/buttons underneath */
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+    pointer-events: none;
 }
 
-/* Show the glow when hovering */
 .second-cards:hover::before {
     opacity: 1;
 }
 
-/* Ensure Content sits ON TOP of the glow */
 .second-card-header, 
 .second-card-bottom {
     position: relative;
-    z-index: 2; /* Higher than the glow layer */
+    z-index: 2;
 }
 .second-card-header h4{
     font-size: 14px;
@@ -228,22 +223,22 @@
 }
 .second-card-bottom {
     display: flex;
-    flex-direction: column; /* Stack Arrow on top of Text */
+    flex-direction: column;
     align-items: flex-start;
-    gap: 0; /* Gap is handled by the margin in the reveal animation */
-    justify-content: flex-end; /* Align content to the bottom */
+    gap: 0;
+    justify-content: flex-end;
 }
 .second-botton-cta{
     width: 40px !important;
     height: 40px !important;
-    background-color: white; /* Default White */
-    color: black;            /* Default Black Icon */
-    border-radius: 5px;      /* Rounded square like screenshot */
+    background-color: white;
+    color: black;
+    border-radius: 5px;
     font-size: 18px;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.4s ease; /* Smooth transition for color */
+    transition: all 0.4s ease;
     margin-bottom: 0;
 }
 .second-card-bottom span{
@@ -283,13 +278,11 @@
     color: #ccc;
     line-height: 1.6;
     
-    /* Hiding Logic */
     max-height: 0;
     opacity: 0;
     overflow: hidden;
     margin-top: 0;
     
-    /* Smooth Transition */
     transition: max-height 0.5s ease-in-out, 
                 opacity 0.5s ease-in-out, 
                 margin-top 0.3s ease;
@@ -302,18 +295,17 @@
     padding-top: 60px;
 }
 .second-cards:hover .second-bottom-accordian p {
-    max-height: 150px; /* Adjust if your text is very long */
+    max-height: 150px;
     opacity: 1;
-    margin-top: 10px; /* Add space between H4 and P */
+    margin-top: 10px;
 }
 
 .second-cards:hover .second-botton-cta {
-    background-color: var(--primary); /* Or the pink color: #ffb5cf */
-    color: white; /* Or black depending on your design */
+    background-color: var(--primary);
+    color: white;
     border-color: var(--primary);
 }
 
-/* about company styles */
 
 .about-company{
     padding: 150px 0px 0px;
@@ -401,20 +393,17 @@ font-family: var(--font-neue);
     border-radius: 25px;
     overflow: hidden;
     position: relative;
-    cursor: pointer; /* Indicates interaction */
+    cursor: pointer;
 }
 
-/* 1. Image Zoom Logic */
 .team-members-card img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     border-radius: 25px;
-    /* Smooth Transition for the Zoom */
     transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-/* Zoom in when hovering the CARD */
 .team-members-card:hover img {
     transform: scale(1.1);
 }
@@ -461,21 +450,19 @@ font-family: var(--font-neue);
     color: rgba(255, 255, 255, 0.9);
 }
 
-/* 4. Trigger Text Animation with Delay */
 .team-members-card:hover .team-members-details h3 {
     opacity: 1;
     transform: translateY(0);
-    transition-delay: 0.1s; /* Slight delay after blue box starts rising */
+    transition-delay: 0.1s;
 }
 
 .team-members-card:hover .team-members-details h5 {
     opacity: 1;
     transform: translateY(0);
-    transition-delay: 0.2s; /* Waits for the title to appear */
+    transition-delay: 0.2s;
 }
 
 
-/* media query */
 @media (max-width:1080px) {
     .about-banner-header h1{
         font-size: 30px;

@@ -15,7 +15,6 @@ const PortfolioHRslider = () => {
   const tweens = useRef<gsap.core.Tween[]>([]);
 
   const images = [Portfolio1, Portfolio2, Portfolio3, Portfolio4, Portfolio5];
-  // Duplicate enough times to ensure seamless infinite scroll
   const items = [...images, ...images, ...images, ...images];
 
   useLayoutEffect(() => {
@@ -24,25 +23,17 @@ const PortfolioHRslider = () => {
       const columns = gsap.utils.toArray<HTMLElement>(".portfolio-col-track");
 
       columns.forEach((col, i) => {
-        // 1. Calculate Distance
         const distance = col.offsetHeight * 0.5;
 
-        // --- SAFETY CHECK FOR MOBILE ---
-        // If CSS hides the column (display: none), height is 0. 
-        // We skip animating it to avoid bugs.
         if (distance < 1) return; 
 
-        // 2. Define Base Speed
         let baseSpeed = 60; 
 
-        // Vary speed for parallax effect
         if (i === 1 || i === 3) baseSpeed = 30; 
         if (i === 2) baseSpeed = 50; 
 
-        // 3. Calculate Duration
         const duration = distance / baseSpeed;
 
-        // 4. Create Tween
         const t = gsap.to(col, {
           yPercent: -50, 
           ease: "none",
@@ -57,7 +48,6 @@ const PortfolioHRslider = () => {
     return () => ctx.revert();
   }, []);
 
-  // Hover Interactions
   const handleMouseEnter = () => {
     tweens.current.forEach((t) => {
       gsap.to(t, { timeScale: 0.05, duration: 1 }); 

@@ -4,10 +4,9 @@ import { useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { portfolioData } from "../../../data/PortfolioData"; // Import the data
+import { portfolioData } from "../../../data/PortfolioData";
 import "./Portfolio.css";
 
-// Register GSAP Plugin
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
@@ -18,7 +17,6 @@ const Portfoliolist = () => {
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
       
-      // 1. Header Animation (Word Reveal)
       const tlHeader = gsap.timeline({
         scrollTrigger: {
           trigger: ".portfolio-list-header",
@@ -47,7 +45,6 @@ const Portfoliolist = () => {
           "-=0.5"
         );
 
-      // 2. Portfolio Cards Animation (Staggered Batch)
       const cards = gsap.utils.toArray(".portfolio-card");
       
       gsap.from(cards, {
@@ -68,7 +65,6 @@ const Portfoliolist = () => {
     return () => ctx.revert();
   }, []);
 
-  // Helper to split text for animation
   const splitText = (text: string) => {
     return text.split(" ").map((word, index) => (
       <span key={index} className="word-wrapper inline-block overflow-hidden align-top">
@@ -87,7 +83,6 @@ const Portfoliolist = () => {
     {splitText("Show, don’t tell:")}
     <br />
     {splitText("experience")}{" "}
-    {/* usage of the specific highlight class */}
     <span className="highlight">{splitText("our work")}</span>{" "}
     {splitText("visually")}
   </h2>
@@ -106,7 +101,7 @@ const Portfoliolist = () => {
                     alt={item.title} 
                     src={item.image} 
                     className="w-full h-auto" 
-                    placeholder="blur" // Optional: nice loading effect
+                    placeholder="blur"
                   />
                   <div className="portfolio-card-keys">
                     {item.tags.map((tag, i) => (

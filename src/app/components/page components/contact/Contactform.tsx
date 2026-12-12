@@ -10,7 +10,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import MainButton from "../../common/MainButton";
 import "./Contact.css";
 
-// Register GSAP Plugin
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
@@ -20,16 +19,14 @@ const Contactform = () => {
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      // Create a timeline
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: ".contact-form-section",
-          start: "top 80%", // Animation starts when section is 80% in view
+          start: "top 80%",
           toggleActions: "play none none reverse",
         },
       });
 
-      // 1. Left Side: Contact Info Items (Staggered Fade Up)
       tl.from(".contact-form-item", {
         y: 50,
         opacity: 0,
@@ -37,7 +34,6 @@ const Contactform = () => {
         stagger: 0.2,
         ease: "power3.out",
       })
-      // 2. Animate the Text inside the items (Word Reveal style)
       .from(".contact-form-item h2 .word-span", {
         y: 20,
         opacity: 0,
@@ -45,9 +41,8 @@ const Contactform = () => {
         duration: 0.6,
         ease: "power3.out",
         stagger: 0.05,
-      }, "-=0.6") // Overlap slightly with previous animation
+      }, "-=0.6")
       
-      // 3. Right Side: Form Container Fade In
       .from(".contact-form-frm", {
         x: 30,
         opacity: 0,
@@ -55,12 +50,11 @@ const Contactform = () => {
         ease: "power3.out",
       }, "-=0.6")
       
-      // 4. Stagger Input Fields inside the form
       .from(".contact-form-frm input, .contact-form-frm select, .contact-form-frm textarea, .contact-form-frm button, .form-group-btn", {
         y: 20,
         opacity: 0,
         duration: 0.6,
-        stagger: 0.1, // Rapid stagger for fields
+        stagger: 0.1,
         ease: "power3.out",
       }, "-=0.4");
 
@@ -69,7 +63,6 @@ const Contactform = () => {
     return () => ctx.revert();
   }, []);
 
-  // Helper to split text for "Banner Style" word animation
   const splitWords = (text: string) => {
     return text.split(" ").map((word, index) => (
       <span key={index} className="word-wrapper inline-block overflow-hidden align-top">
@@ -83,7 +76,6 @@ const Contactform = () => {
       <div className="contact-form-container container">
         <div className="contact-form-flex grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 items-start">
           
-          {/* --- LEFT SIDE: Contact Info --- */}
           <div className="contact-form-items">
             
             <div className="contact-form-item">
@@ -91,7 +83,6 @@ const Contactform = () => {
                 <FiPhoneCall />
               </div>
               <div className="contact-form-info">
-                {/* Applied splitWords for animation */}
                 <h2>{splitWords("Call Us:")}</h2>
                 <p>
                   <a href="tel:919048006320">+91 90480 06320</a>
@@ -140,7 +131,6 @@ const Contactform = () => {
             </div>
           </div>
 
-          {/* --- RIGHT SIDE: Contact Form --- */}
           <div className="contact-form-frm">
             <form action="#" className="flex flex-col gap-5">
               <div className="form-group flex gap-4">

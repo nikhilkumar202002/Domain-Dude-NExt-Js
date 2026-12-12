@@ -1,6 +1,6 @@
 "use client"
 
-import Image, { StaticImageData } from "next/image"; // 1. Import StaticImageData type
+import Image, { StaticImageData } from "next/image";
 import Figma from "../../../../public/Tools/figma.png";
 import Meta from "../../../../public/Tools/facebook-meta.png";
 import Framer from "../../../../public/Tools/framer.png";
@@ -15,7 +15,6 @@ import Wix from "../../../../public/Tools/wix.png";
 import Wordpress from "../../../../public/Tools/wordpress.png";
 import Adobe from "../../../../public/Tools/adobe.png";
 
-// 2. Define the shape of a single tool item
 interface ToolItem {
   name: string;
   src: StaticImageData;
@@ -23,7 +22,7 @@ interface ToolItem {
 
 const Toolsslider = () => {
 
-  const allTools: ToolItem[] = [ // Optional: Explicitly type this array for safety
+  const allTools: ToolItem[] = [
     { name: "Figma", src: Figma },
     { name: "Meta", src: Meta },
     { name: "Framer", src: Framer },
@@ -45,11 +44,7 @@ const Toolsslider = () => {
 
   return (
     <section className="w-full py-12 bg-white flex flex-col gap-2 overflow-hidden">
-      <style jsx>{`
-        /* We have 4 sets of logos. 
-           We want to scroll exactly 1 set's worth of width (25% of total width) 
-           to create the seamless loop illusion.
-        */
+      <style jsx>{`
         @keyframes scroll-left {
           0% { transform: translateX(0); }
           100% { transform: translateX(-25%); }
@@ -71,11 +66,8 @@ const Toolsslider = () => {
         }
       `}</style>
 
-      {/* Row 1: Sliding Left */}
       <div className="group flex w-full overflow-hidden">
-        {/* Added w-max to prevent blank gaps if screen is wide */}
         <div className="flex w-max animate-scroll-left group-hover:cursor-pointer">
-          {/* Render 4 sets to ensure coverage on large screens */}
           <LogoSet items={row1} />
           <LogoSet items={row1} />
           <LogoSet items={row1} />
@@ -83,7 +75,6 @@ const Toolsslider = () => {
         </div>
       </div>
 
-      {/* Row 2: Sliding Right */}
       <div className="group flex w-full overflow-hidden">
         <div className="flex w-max animate-scroll-right group-hover:cursor-pointer">
           <LogoSet items={row2} />
@@ -96,11 +87,8 @@ const Toolsslider = () => {
   );
 };
 
-// 3. Apply the type to the props here
 const LogoSet = ({ items }: { items: ToolItem[] }) => {
   return (
-    // UPDATED: gap-[50px] and pr-[50px]
-    // REMOVED: min-w-full (This was causing the large blank gap)
     <div className="flex shrink-0 items-center gap-[50px] pr-[50px]">
       {items.map((tool, index) => (
         <div 

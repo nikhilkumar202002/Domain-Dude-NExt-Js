@@ -122,7 +122,6 @@ const Counter: React.FC<CounterProps> = ({
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setInView(true);
-            // Once triggered, no need to keep observing
             if (sectionRef.current) {
               observer.unobserve(sectionRef.current);
             }
@@ -143,7 +142,6 @@ const Counter: React.FC<CounterProps> = ({
     };
   }, []);
 
-  // Map dynamic color props to CSS custom variables so colors can be customized easily
   const styleVariables: Record<string, string> = {};
   if (bgColor) styleVariables["--counter-bg"] = bgColor;
   if (cardBgColor) styleVariables["--counter-card-bg"] = cardBgColor;

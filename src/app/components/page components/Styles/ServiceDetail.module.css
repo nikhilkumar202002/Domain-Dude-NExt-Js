@@ -1,6 +1,4 @@
-/* ServiceDetail.module.css */
 
-/* --- Banner Section --- */
 .banner {
     width: 100%;
     height: 100vh !important;
@@ -15,7 +13,6 @@
     z-index: 10;
 }
 
-/* Bubbles */
 .bubble {
     position: absolute;
     width: 600px;
@@ -46,7 +43,6 @@
     z-index: 1;
 }
 
-/* Banner Content */
 .content {
     height: 100%;
     display: flex;
@@ -97,7 +93,6 @@
     padding-top: 20px;
 }
 
-/* CTA Button */
 .cta {
     text-align: center;
     display: flex;
@@ -113,7 +108,7 @@
 }
 
 .cta span {
-    color: #0055ff; /* Use var(--primary) if available */
+    color: #0055ff;
     font-size: 25px;
     display: flex;
     align-items: center;
@@ -130,7 +125,6 @@
     color: white;
 }
 
-/* --- Content / Accordion Section (Renamed from webdev-) --- */
 .sectionContent {
     padding: 150px 0px;
 }
@@ -162,11 +156,10 @@
 }
 
 .highlight {
-    color: var(--primary); /* or #0055ff */
+    color: var(--primary);
     font-style: italic;
 }
 
-/* Accordion List */
 .accordion {
     display: flex;
     flex-direction: column;
@@ -193,7 +186,6 @@
     padding-top: 0;
 }
 
-/* Accordion Columns */
 .colFirst h2, 
 .colMiddle h2 {
     font-size: 22px;
@@ -208,7 +200,6 @@
     padding-top: 15px;
 }
 
-/* Image Animation */
 @keyframes floatInfinite {
     0% { transform: translateY(0px); }
     50% { transform: translateY(-20px); }
@@ -220,12 +211,10 @@
     will-change: transform;
 }
 
-/* Stagger animation for variety */
 .accordionItem:nth-child(even) .colLast img {
     animation-delay: 3s;
 }
 
-/* --- Mobile Responsive --- */
 @media (max-width: 900px) {
     .accordionItem {
         flex-direction: column;

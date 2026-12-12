@@ -1,11 +1,8 @@
 .navbar {
-  /* REMOVE width, margin, background, border-radius from here. */
-  /* Framer Motion will handle those now. */
-  display: flex;
+      display: flex;
   justify-content: center;
   align-items: center;
-  position: relative; /* Keep relative for the ::after element */
-  z-index: 50;
+  position: relative;   z-index: 50;
   pointer-events: auto;
   background: transparent;
   border: 1px solid transparent;
@@ -42,7 +39,6 @@
   background: transparent;
 }
 
-/* The gradient shadow logic */
 .navbar::after {
   content: "";
   position: absolute;
@@ -50,12 +46,10 @@
   left: 0;
   width: 100%;
   height: 100%;
-  /* This ensures the gradient works but respects the border-radius animated by JS */
-  background: transparent;
+    background: transparent;
   z-index: -1;
   pointer-events: none;
-  border-radius: inherit; /* CRITICAL: Inherits the radius from the parent motion.div */
-}
+  border-radius: inherit; }
 
 .navbar.is-scrolled::after {
   opacity: 0;
@@ -107,7 +101,6 @@
   text-decoration: none;
 }
 
-/* Right Side: Call, WhatsApp, 2-line Menu */
 .navbar-right {
   display: flex;
   align-items: center;
@@ -171,7 +164,6 @@
   width: 24px;
 }
 
-/* Responsive */
 @media (max-width: 1280px) and (min-width: 901px) {
   .navbar-items {
     gap: 30px;
@@ -199,10 +191,6 @@
 .navbar-btn .main-btn:hover {
   box-shadow: none;
 }
-/* ==================================== */
-/* ✅ Fullscreen Mobile Drawer Design */
-/* ==================================== */
-
 .mobile-menu-icon {
   display: none;
   color: #fff;
@@ -211,8 +199,7 @@
 }
 
 @media (max-width: 900px) {
-  /* Mobile header sizing */
-  .navbar {
+    .navbar {
     transition:
       width 0.35s ease,
       margin-top 0.35s ease,
@@ -377,8 +364,7 @@
   transform: none;
   opacity: 1;
   visibility: visible;
-  transition: none; /* remove default CSS animation to prevent conflict */
-}
+  transition: none; }
 }
 
 @media (min-width: 901px) {
@@ -390,11 +376,6 @@
   }
 }
 
-/* megamenu design */
-
-/* --- Mega Menu Styles --- */
-
-/* Ensure the parent item acts as an anchor */
 .navbar-item.relative {
   position: relative;
   height: 100%;
@@ -402,7 +383,6 @@
   align-items: center;
 }
 
-/* The Full-Width Dark Container */
 .mega-menu-container {
   position: fixed;
   left: 0;
@@ -421,7 +401,6 @@
   transform: none !important;
 }
 
-/* Centered Inner Grid Container */
 .mega-menu-inner {
   position: relative;
   width: 100%;
@@ -430,7 +409,6 @@
   padding: 0 48px;
 }
 
-/* Hover bridge between navbar and dropdown */
 .mega-menu-container::before {
   content: "";
   position: absolute;
@@ -441,7 +419,6 @@
   background: transparent;
 }
 
-/* Atmospheric Blue Glow on Right */
 .mega-menu-glow {
   position: absolute;
   top: 5%;
@@ -459,7 +436,6 @@
   z-index: 0;
 }
 
-/* Grid Layout: 1 Left Column + 3 Service Columns */
 .mega-menu-grid {
   position: relative;
   z-index: 1;
@@ -469,7 +445,6 @@
   align-items: stretch;
 }
 
-/* Left Column */
 .mega-menu-left {
   display: flex;
   flex-direction: column;
@@ -515,7 +490,6 @@
   color: var(--primary, #0054ff);
 }
 
-/* Right Service Columns */
 .mega-menu-col {
   display: flex;
   flex-direction: column;
@@ -582,7 +556,6 @@
   transform: translateX(3px);
 }
 
-/* Scrolled Header Protection (forces mega menu to keep dark styling) */
 .navbar.is-scrolled .mega-menu-container {
   background: #030303;
 }
@@ -615,7 +588,6 @@
   color: #ffffff !important;
 }
 
-/* Tablet & Responsive adjustments */
 @media (max-width: 1200px) {
   .mega-menu-container {
     padding: 44px 0 52px 0;

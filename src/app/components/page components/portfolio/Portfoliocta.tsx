@@ -6,7 +6,6 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./Portfolio.css";
 
-// Register GSAP Plugin
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
@@ -19,12 +18,11 @@ const Portfoliocta = () => {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: ".portfolio-cta-flex",
-          start: "top 80%", // Start animation when top of section hits 80% of viewport
+          start: "top 80%",
           toggleActions: "play none none reverse",
         },
       });
 
-      // 1. Header Word Reveal (Same as Banner)
       tl.from(".portfolio-cta-header .word-span", {
         y: 50,
         opacity: 0,
@@ -33,7 +31,6 @@ const Portfoliocta = () => {
         ease: "power3.out",
         stagger: 0.05,
       })
-      // 2. Paragraph Fade Up
       .from(
         ".portfolio-cta-header p",
         {
@@ -44,7 +41,6 @@ const Portfoliocta = () => {
         },
         "-=0.5"
       )
-      // 3. Button Fade Up
       .from(
         ".service-list-card-cta",
         {
@@ -60,7 +56,6 @@ const Portfoliocta = () => {
     return () => ctx.revert();
   }, []);
 
-  // Helper 1: Split Header into Words (for GSAP animation)
   const splitWords = (text: string) => {
     return text.split(" ").map((word, index) => (
       <span key={index} className="word-wrapper inline-block overflow-hidden align-top">
@@ -69,7 +64,6 @@ const Portfoliocta = () => {
     ));
   };
 
-  // Helper 2: Split Button Text into Letters (for Hover animation)
   const splitLetters = (text: string) => {
     return text.split("").map((char, index) => (
       <span
@@ -88,7 +82,6 @@ const Portfoliocta = () => {
         <div className="portfolio-cta-container container">
           <div className="portfolio-cta-flex">
             
-            {/* Top Left Content */}
             <div className="portfolio-cta-header">
               <h2>
                 {splitWords(
@@ -102,7 +95,6 @@ const Portfoliocta = () => {
               </p>
             </div>
 
-            {/* Bottom Right Button */}
             <div className="service-list-card-cta pt-5">
               <a href="#">
                 <div className="cta-text-wrapper">

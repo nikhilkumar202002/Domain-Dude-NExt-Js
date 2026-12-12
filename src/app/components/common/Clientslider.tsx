@@ -27,14 +27,12 @@ const Clientslider = () => {
     const track = trackRef.current;
     if (!track) return;
 
-    // 1. Calculate single set width
     const items = Array.from(track.children) as HTMLElement[];
     const singleSetWidth = items.reduce(
       (sum, el) => sum + el.offsetWidth + 100, 
       0
     );
 
-    // 2. Clone items
     if (track.children.length === logos.length) {
         while (track.scrollWidth < window.innerWidth * 3) {
             items.forEach((el) => {
@@ -45,7 +43,6 @@ const Clientslider = () => {
     }
 
     const ctx = gsap.context(() => {
-      // --- FADE ANIMATIONS ---
       gsap.from(sectionRef.current, {
         opacity: 0,
         y: 40,
@@ -79,10 +76,8 @@ const Clientslider = () => {
         },
       });
 
-      // --- MARQUEE ANIMATION ---
       marqueeTween.current = gsap.to(track, {
         x: `-=${singleSetWidth}`, 
-        // INCREASED DURATION to make it slower (Higher number = Slower speed)
         duration: 50, 
         ease: "none",
         repeat: -1,
@@ -97,7 +92,6 @@ const Clientslider = () => {
     return () => ctx.revert();
   }, []);
 
-  // --- HOVER HANDLERS ---
   const handleMouseEnter = () => {
     if (marqueeTween.current) marqueeTween.current.timeScale(0.1);
   };

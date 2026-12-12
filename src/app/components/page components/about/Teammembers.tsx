@@ -5,7 +5,6 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 
-// Image Imports
 import Nikhil from "../../../../../public/Teams/nikhil.jpg";
 import Prajitha from "../../../../../public/Teams/prajitha.jpg";
 import Jasmin from "../../../../../public/Teams/jasmin.jpg";
@@ -17,7 +16,6 @@ import Vinitha from "../../../../../public/Teams/vinitha.jpg";
 
 import "./About.css";
 
-// Register ScrollTrigger
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
@@ -27,25 +25,22 @@ const Teammembers = () => {
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      // Create a timeline connected to the scroll position
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top 80%", // Animation starts when top of section is 80% down the screen
+          start: "top 80%",
           toggleActions: "play none none reverse",
         },
       });
 
-      // 1. Animate Header Content (H2 and P)
       tl.from(".team-members-header > *", {
         y: 40,
         opacity: 0,
         duration: 1.2,
         ease: "power3.out",
-        stagger: 0.15, // Delay between H2 and P
+        stagger: 0.15,
       });
 
-      // 2. Animate Cards with Staggered Delay
       tl.from(
         ".team-members-card",
         {
@@ -53,9 +48,9 @@ const Teammembers = () => {
           opacity: 0,
           duration: 1.2,
           ease: "power3.out",
-          stagger: 0.15, // 0.15s delay between each card appearing
+          stagger: 0.15,
         },
-        "-=0.8" // Start this animation while the header is still finishing
+        "-=0.8"
       );
     }, sectionRef);
 
@@ -78,7 +73,6 @@ const Teammembers = () => {
           </div>
 
           <div className="team-members-wrapper grid grid-cols-1 md:grid-cols-4 gap-5 md:gap-5 items-center">
-            {/* Card 1 */}
                <div className="team-members-card">
               <Image src={Vinitha} alt="vinith p t" width={0} height={0} />
               <div className="team-members-details">
@@ -111,7 +105,6 @@ const Teammembers = () => {
               </div>
             </div>
 
-            {/* Card 2 */}
             <div className="team-members-card">
               <Image src={Nikhil} alt="Nikhil Kumar s" width={0} height={0} />
               <div className="team-members-details">
@@ -128,7 +121,6 @@ const Teammembers = () => {
               </div>
             </div>
 
-            {/* Card 6 */}
             <div className="team-members-card">
               <Image src={Jose} alt="Jose George" width={0} height={0} />
               <div className="team-members-details">

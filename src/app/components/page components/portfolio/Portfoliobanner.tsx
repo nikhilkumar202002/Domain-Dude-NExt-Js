@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { GoArrowDown } from "react-icons/go";
 import { gsap } from "gsap";
-import PortfolioHRslider from "../../common/PortfolioHRslider"; // Ensure this path is correct
+import PortfolioHRslider from "../../common/PortfolioHRslider";
 import "./Portfolio.css";
 
 const PortfolioBanner = () => {
@@ -12,7 +12,6 @@ const PortfolioBanner = () => {
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      // --- TEXT REVEAL ANIMATION ---
       const tl = gsap.timeline({ delay: 0.5 });
 
       tl.from(".word-span", {
@@ -51,15 +50,12 @@ const PortfolioBanner = () => {
 
   return (
     <section className="portfolio-banner" ref={bannerRef}>
-      {/* 1. BACKGROUND SLIDER */}
       <div className="portfolio-banner-bg">
         <PortfolioHRslider />
       </div>
 
-      {/* 2. RADIAL GRADIENT OVERLAY */}
       <div className="portfolio-radial-overlay"></div>
 
-      {/* 3. NOISE OVERLAY */}
       <div className="noise"></div>
       
       <div className="portfolio-banner-container container">

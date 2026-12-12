@@ -84,7 +84,6 @@
   white-space: nowrap;
 }
 
-/* Responsive adjustments */
 @media (max-width: 640px) {
   .sticky-datetime-container {
     bottom: 16px;

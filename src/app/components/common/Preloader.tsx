@@ -10,7 +10,6 @@ const Preloader: React.FC = () => {
   const { setIsPreloaderComplete } = usePreloader();
   const overlayRef = useRef<HTMLDivElement | null>(null);
 
-  // Lock body scroll while preloader is active
   useEffect(() => {
     if (!isComplete) {
       const originalOverflow = document.body.style.overflow;
@@ -32,7 +31,6 @@ const Preloader: React.FC = () => {
     if (!word1 || !word2 || !word3) return;
 
     const ctx = gsap.context(() => {
-      // Immediately enforce hidden state for GSAP
       gsap.set([word1, word2, word3], {
         y: "125%",
         opacity: 0,
@@ -44,7 +42,6 @@ const Preloader: React.FC = () => {
         },
       });
 
-      // 1. Word 1 ("Design.") appears (Black)
       tl.to(
         word1,
         {
@@ -56,7 +53,6 @@ const Preloader: React.FC = () => {
         0.15,
       );
 
-      // 3. Word 2 ("Develop.") appears (Primary Blue)
       tl.to(
         word2,
         {
@@ -68,7 +64,6 @@ const Preloader: React.FC = () => {
         0.85,
       );
 
-      // 4. Word 3 ("Deliver.") appears (Black)
       tl.to(
         word3,
         {
@@ -80,9 +75,6 @@ const Preloader: React.FC = () => {
         1.5,
       );
 
-      // 5. Hold all 3 words in view spanning the full screen edge-to-edge
-
-      // 6. Smooth exit: Words parallax up, white curtain lifts upward
       tl.to(
         [word1, word2, word3],
         {
@@ -124,7 +116,6 @@ const Preloader: React.FC = () => {
       role="status"
     >
       <div className="preloader-track">
-        {/* Word 1: Black */}
         <div className="preloader-mask">
           <span
             className="preloader-word word-1 word-black"
@@ -134,7 +125,6 @@ const Preloader: React.FC = () => {
           </span>
         </div>
 
-        {/* Word 2: Primary Blue */}
         <div className="preloader-mask">
           <span
             className="preloader-word word-2 word-primary"
@@ -144,7 +134,6 @@ const Preloader: React.FC = () => {
           </span>
         </div>
 
-        {/* Word 3: Black */}
         <div className="preloader-mask">
           <span
             className="preloader-word word-3 word-black"

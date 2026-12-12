@@ -3,7 +3,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { GoArrowDown } from "react-icons/go";
 import { gsap } from "gsap";
-// Updated Import: Point to the shared CSS Module
 import styles from "../Styles/ServiceDetail.module.css"; 
 
 const Videoproductionbanner = () => {
@@ -23,7 +22,6 @@ const Videoproductionbanner = () => {
       
       const bubbles = [bubble1Ref.current, bubble2Ref.current, bubble3Ref.current];
 
-      // --- 1. AMBIENT BUBBLE ANIMATION ---
       const animateBubble = (target: any) => {
         if (!target) return;
         gsap.to(target, {
@@ -50,7 +48,6 @@ const Videoproductionbanner = () => {
 
       bubbles.forEach(b => animateBubble(b));
 
-      // --- 2. TEXT REVEAL ANIMATION ---
       const tl = gsap.timeline({ delay: 0.5 });
 
       tl.from(".word-span-target", {

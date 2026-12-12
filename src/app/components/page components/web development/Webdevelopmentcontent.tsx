@@ -6,7 +6,6 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { webDevAccordionData } from '../../../data/AllServiceData' 
-// Updated Import: Point to the shared CSS Module
 import styles from "../Styles/ServiceDetail.module.css"; 
 
 gsap.registerPlugin(ScrollTrigger);
@@ -28,7 +27,6 @@ const Webdevelopmentcontent = () => {
   };
 
   useGSAP(() => {
-    // 1. H2 Title Reveal
     const h2Words = headerRef.current?.querySelectorAll('.h2-word-span');
     if (h2Words && h2Words.length > 0) {
       gsap.to(h2Words, {
@@ -44,7 +42,6 @@ const Webdevelopmentcontent = () => {
       });
     }
 
-    // 2. Paragraph Text Fill Flow
     const pWords = textRef.current?.querySelectorAll(".word-span");
     if (pWords && pWords.length > 0) {
       gsap.fromTo(
@@ -64,7 +61,6 @@ const Webdevelopmentcontent = () => {
       );
     }
 
-    // 3. Accordion Items Staggered Reveal
     const items = accordionRef.current?.children;
     if (items && items.length > 0) {
         gsap.fromTo(items, 
@@ -87,16 +83,13 @@ const Webdevelopmentcontent = () => {
 
   return (
     <>
-        {/* Updated ClassName: webdev-content -> sectionContent */}
         <section className={styles.sectionContent} ref={containerRef}>
             <div className={`${styles.container} container`}>
                  
-                 {/* Updated ClassName: webdev-content-header -> sectionHeader */}
                  <div className={styles.sectionHeader} ref={headerRef}>
 
                     <h2>
                         {splitWordsH2("Why ")}
-                        {/* Updated ClassName: webdev-content-header-highlight -> highlight */}
                         <span className={styles.highlight}>
                             {splitWordsH2("our web ")}
                         </span>
@@ -113,23 +106,18 @@ const Webdevelopmentcontent = () => {
                     </p>
                  </div>
 
-                 {/* Updated ClassName: webdev-content-accordian -> accordion */}
                  <div className={styles.accordion} ref={accordionRef}>
                     {webDevAccordionData.map((item) => (
-                        // Updated ClassName: webdev-content-accordian-items -> accordionItem
                         <div className={styles.accordionItem} key={item.id}>
-                            {/* Updated ClassName: webdev-content-accordian-first -> colFirst */}
                             <div className={styles.colFirst}>
                                 <h2>{item.id}.</h2>
                             </div>
 
-                            {/* Updated ClassName: webdev-content-accordian-middle -> colMiddle */}
                             <div className={styles.colMiddle}>
                                 <h2>{item.title}</h2>
                                 <p>{item.description}</p>
                             </div>
 
-                            {/* Updated ClassName: webdev-content-accordian-last -> colLast */}
                             <div className={styles.colLast}>
                                 <Image src={item.image} alt={item.title} width={350}/>
                             </div>

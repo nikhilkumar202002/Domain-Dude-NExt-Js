@@ -31,7 +31,6 @@ const Banner = () => {
       return;
     }
 
-    // Keep hidden until preloader is complete
     if (!isPreloaderComplete) {
       gsap.set(titleWords, { y: 50, opacity: 0, rotation: 5 });
       if (introText) gsap.set(introText, { y: 30, opacity: 0 });

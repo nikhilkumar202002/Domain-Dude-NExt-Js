@@ -7,7 +7,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { faqData } from "../../../data/ContactFaqData"; 
 import "./Contact.css";
 
-// Register GSAP Plugin
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
@@ -71,7 +70,6 @@ const Contactfaq = () => {
             <h2 className="contact-faq-title">
               {splitWords("Frequently")}
               <br />
-              {/* Ensure this span has the highlight-text class */}
               <span className="highlight-text">{splitWords("Asked")}</span> {splitWords("Questions")}
             </h2>
           </div>

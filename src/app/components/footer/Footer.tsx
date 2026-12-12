@@ -8,12 +8,10 @@ import { FaBehance } from "react-icons/fa6";
 import { AiOutlineCopyright } from "react-icons/ai";
 import MainButton from "../common/MainButton";
 import "./Footer.css";
-// 1. Import Variants type specifically
 import { motion, Variants } from "framer-motion"; 
 
 const Footer = () => {
 
-  // 2. Add ': Variants' annotation to your animation objects
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
@@ -30,7 +28,7 @@ const Footer = () => {
     visible: { 
       opacity: 1, 
       y: 0,
-      transition: { duration: 0.6, ease: "easeOut" } // Now TS knows this is a valid Easing string
+      transition: { duration: 0.6, ease: "easeOut" }
     },
   };
 
@@ -54,7 +52,6 @@ const Footer = () => {
             viewport={{ once: true, amount: 0.1 }}
             variants={containerVariants}
         >
-            {/* --- TOP SECTION --- */}
             <motion.div className="footer-top" variants={fadeUpVariants}>
                 <div className="footer-logo-bottom">
                     <Link href="/">
@@ -69,10 +66,8 @@ const Footer = () => {
                 </div>
             </motion.div>
 
-            {/* --- LINKS GRID --- */}
             <motion.div className="footer-row grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-20" variants={containerVariants}>
                 
-                {/* Col 1 */}
                 <motion.div className="footer-col" variants={fadeUpVariants}>
                     <h4>Quick Links</h4>
                     <div className="footer-col-items">
@@ -85,7 +80,6 @@ const Footer = () => {
                     </div>
                 </motion.div>
       
-                {/* Col 2 */}
                 <motion.div className="footer-col footer-col-second" variants={fadeUpVariants}>
                     <h4>Services</h4>
                     <div className="footer-col-items">
@@ -98,7 +92,6 @@ const Footer = () => {
                     </div>
                 </motion.div>
 
-                {/* Col 3 */}
                 <motion.div className="footer-col" variants={fadeUpVariants}>
                     <h4>Resources</h4>
                     <div className="footer-col-items">
@@ -111,7 +104,6 @@ const Footer = () => {
                     </div>
                 </motion.div>
 
-                {/* Col 4 */}
                 <motion.div className="footer-col" variants={fadeUpVariants}>
                     <h4>Get in Touch</h4>
                     <div className="footer-col-items">
@@ -122,7 +114,6 @@ const Footer = () => {
                 </motion.div>
             </motion.div> 
 
-            {/* --- CONTACT INFO SECTION --- */}
             <motion.div className="footer-contact-section" variants={containerVariants}>
                 <div className="footer-contact-flex">
                     
@@ -160,7 +151,6 @@ const Footer = () => {
                 </div>
             </motion.div>
 
-            {/* --- COPYRIGHT & TAGLINE --- */}
             <div className="footer-copyright">
                 <motion.div className="footer-copyright-flex" variants={fadeUpVariants}>
                     <div className="footer-copyright-left">
@@ -189,7 +179,6 @@ const Footer = () => {
                     </div>
                 </motion.div>
               
-                {/* Big Tagline Animation */}
                 <motion.div 
                     className="footer-top-tagline"
                     variants={taglineVariants}

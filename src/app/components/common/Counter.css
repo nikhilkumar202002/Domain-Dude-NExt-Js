@@ -21,7 +21,6 @@
   box-sizing: border-box;
 }
 
-/* 4 cards with lines in between columns only */
 .counter-card {
   position: relative;
   display: flex;
@@ -34,12 +33,10 @@
   transition: transform 0.3s ease, background-color 0.3s ease;
 }
 
-/* First column flush with container left edge */
 .counter-card:first-child {
   padding-left: 0;
 }
 
-/* Last column flush with container right edge and NO right border */
 .counter-card:last-child {
   padding-right: 0;
   border-right: none !important;
@@ -96,7 +93,6 @@
   line-height: 1.45;
 }
 
-/* Tablet: 2x2 grid */
 @media (max-width: 1024px) and (min-width: 641px) {
   .counter-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -116,14 +112,12 @@
     border-right: none !important;
   }
 
-  /* Horizontal divider between row 1 and row 2 */
-  .counter-card:nth-child(1),
+    .counter-card:nth-child(1),
   .counter-card:nth-child(2) {
     border-bottom: 1px solid var(--counter-line, rgba(255, 255, 255, 0.12));
   }
 }
 
-/* Mobile: Single column with row dividers only */
 @media (max-width: 640px) {
   .counter-section {
     padding: 0 0 50px 0;

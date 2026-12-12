@@ -27,12 +27,10 @@ const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   
-  // Mega Menu States
   const [megaMenuOpen, setMegaMenuOpen] = useState(false);
   const navRef = useRef<HTMLElement | null>(null);
   const [headerHeight, setHeaderHeight] = useState(77);
 
-  // Hide on scroll down, reveal on scroll up
   const [isHidden, setIsHidden] = useState(false);
   const lastScrollY = useRef(0);
 
@@ -54,8 +52,6 @@ const Header = () => {
         if (aboutEl) {
           const rect = aboutEl.getBoundingClientRect();
           const navH = navRef.current?.offsetHeight || headerHeight || 77;
-          // Keep transparent throughout Hero and About sections.
-          // Switch to scrolled background once the bottom of the About section passes the header.
           const isPastAbout = rect.bottom <= navH;
           setIsScrolled(isPastAbout);
           return;
@@ -202,7 +198,6 @@ const Header = () => {
 
                               <div className="mega-menu-inner">
                                 <div className="mega-menu-grid">
-                                  {/* Left Brand Intro */}
                                   <div className="mega-menu-left">
                                     <h3 className="mega-menu-headline">
                                       We Build.
@@ -223,7 +218,6 @@ const Header = () => {
                                     </Link>
                                   </div>
 
-                                  {/* Right Service Columns */}
                                   {megaMenuColumns.map((col) => (
                                     <div key={col.id} className="mega-menu-col">
                                       {col.categories.map((category) => (
@@ -313,7 +307,6 @@ const Header = () => {
                 animate="visible"
                 exit="exit"
               >
-                  {/* Drawer Header */}
                   <div className="drawer-header">
                     <Image src={LogoWhite} alt="Domain Dude" width={150} height={48} />
                     <motion.div
@@ -325,13 +318,12 @@ const Header = () => {
                     </motion.div>
                   </div>
 
-                  {/* Drawer Links (Centered) */}
                   <motion.div className="drawer-links" variants={drawerVariants}>
                     {navItems.map((item) => (
                       <Link key={item.id} href={item.href} legacyBehavior>
                         <motion.a
                           variants={linkVariants}
-                          onClick={() => setIsMenuOpen(false)} // Close on click
+                          onClick={() => setIsMenuOpen(false)}
                         >
                           {item.name}
                         </motion.a>
@@ -339,7 +331,6 @@ const Header = () => {
                     ))}
                   </motion.div>
 
-                  {/* Drawer Footer (Social Icons) */}
                   <div className="drawer-footer">
                     <div className="social-links">
                       {socialLinks.map((social) => {

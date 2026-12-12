@@ -7,7 +7,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { serviceListData } from "../../../data/ServiceData"; 
 import "./Service.css";
 
-// Register ScrollTrigger
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
@@ -17,7 +16,6 @@ const Servicelist = () => {
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      // Animate the Header Words
       gsap.from(".service-list-header .word-span", {
         y: 50,
         opacity: 0,
@@ -27,7 +25,7 @@ const Servicelist = () => {
         stagger: 0.05,
         scrollTrigger: {
           trigger: ".service-list-header",
-          start: "top 80%", // Start animation when header is 80% down the viewport
+          start: "top 80%",
           toggleActions: "play none none reverse",
         },
       });
@@ -36,7 +34,6 @@ const Servicelist = () => {
     return () => ctx.revert();
   }, []);
 
-  // Helper 1: Split text into words (using DIVs to avoid CSS conflicts with spans)
   const splitWords = (text: string) => {
     return text.split(" ").map((word, index) => (
       <div key={index} className="word-wrapper">
@@ -45,7 +42,6 @@ const Servicelist = () => {
     ));
   };
 
-  // Helper 2: Split text into letters (for the CTA button)
   const splitLetters = (text: string) => {
     return text.split("").map((char, index) => (
       <span
@@ -64,10 +60,7 @@ const Servicelist = () => {
         <div className="container">
           <div className="service-list-flex flex flex-col md:flex-row gap-10 md:gap-30 items-start">
             
-            {/* Header Section - 30% Width (Sticky ONLY on Desktop) */}
-            {/* CHANGED: Added 'md:' prefix to sticky and top-32 */}
             <div className="service-list-header w-full md:w-[30%] md:sticky md:top-32">
-              {/* Manually constructing H2 to preserve the specific span styling for "Scale." */}
               <h2>
                 <div className="word-wrapper"><div className="word-span">Build.&nbsp;</div></div>
                 <div className="word-wrapper"><div className="word-span"><span>Scale.</span>&nbsp;</div></div>
@@ -75,7 +68,6 @@ const Servicelist = () => {
               </h2>
               
               <div className="pt-4">
-                 {/* Wrapping paragraph text in a div to treat it as a block for the word splitter */}
                  <div className="service-desc">
                     {splitWords(
                       "Domain Dude blends strategy, design, development, and performance marketing to grow your brand online, from conversion-focused websites to data-driven campaigns that attract, engage, and convert your ideal audience."
@@ -84,7 +76,6 @@ const Servicelist = () => {
               </div>
             </div>
 
-            {/* Content Section - 70% Width */}
             <div className="service-list-content w-full md:w-[70%]">
               
               {serviceListData.map((service, index) => (

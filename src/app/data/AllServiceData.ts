@@ -5,7 +5,6 @@ import OnPageSeoImg from "../../../public/Shapes/digital.png";
 import CleanCodeImg from "../../../public/Shapes/seo.png";
 import CmsImg from "../../../public/Shapes/web.png";
 
-// --- Web Development Data ---
 export const webDevAccordionData = [
   {
     id: 1,
@@ -45,7 +44,6 @@ export const webDevAccordionData = [
   },
 ];
 
-// --- UI/UX Design Data ---
 export const uiUxAccordionData = [
   {
     id: 1,
@@ -67,7 +65,6 @@ export const uiUxAccordionData = [
   },
 ];
 
-// --- Digital Marketing Data ---
 export const digitalMarketingAccordionData = [
   {
     id: 1,
@@ -89,7 +86,6 @@ export const digitalMarketingAccordionData = [
   },
 ];
 
-// --- SEO Data ---
 export const seoAccordionData = [
   {
     id: 1,
@@ -111,7 +107,6 @@ export const seoAccordionData = [
   },
 ];
 
-// --- Branding & Visual Identity Data ---
 export const brandingAccordionData = [
   {
     id: 1,
@@ -133,7 +128,6 @@ export const brandingAccordionData = [
   },
 ];
 
-// --- Video Production & Content Creation Data ---
 export const videoProductionAccordionData = [
   {
     id: 1,

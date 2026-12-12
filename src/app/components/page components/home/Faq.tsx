@@ -14,14 +14,12 @@ gsap.registerPlugin(ScrollTrigger);
 const Faq = () => {
     const [activeIndex, setActiveIndex] = useState<number | null>(0);
     const faqSectionRef = useRef<HTMLDivElement>(null);
-    // Ref for the header animation
     const headerRef = useRef<HTMLDivElement>(null);
 
     const toggleAccordion = (index: number) => {
         setActiveIndex(activeIndex === index ? null : index);
     };
 
-    // --- Helper: Split text into spans for animation ---
     const splitWords = (text: string) => {
         return text.split(" ").map((word, index) => (
             <span key={index} className="word-wrapper inline-block overflow-hidden align-top">
@@ -39,7 +37,6 @@ const Faq = () => {
             }
         });
 
-        // A. Animate Heading Words
         tl.from(headerRef.current?.querySelectorAll(".word-span") || [], {
             y: 50,
             opacity: 0,
@@ -48,7 +45,6 @@ const Faq = () => {
             stagger: 0.05,
             ease: "power3.out"
         })
-        // B. Animate Paragraph
         .from(headerRef.current?.querySelector("p") || null, {
             y: 20, opacity: 0, duration: 0.8, ease: "power3.out"
         }, "-=0.4");
@@ -63,7 +59,6 @@ const Faq = () => {
                 <div className="faq-flex-box flex flex-col lg:grid lg:grid-cols-[1fr_2fr] gap-10 lg:gap-20 items-start relative">
                     
                     <div className="faq-left-content !relative lg:!sticky lg:top-[150px] z-20 self-start">
-                        {/* Changed motion.div to div with ref for GSAP */}
                         <div ref={headerRef} className="faq-header"> 
                             <h2 className="text-4xl md:text-5xl font-bold leading-tight text-black md:text-inherit">
                                 {splitWords("Frequently")} <br /> 

@@ -15,12 +15,6 @@ type GridLinesStyle = CSSProperties & {
   "--grid-max-width": string;
 };
 
-/**
- * A decorative set of vertical guide lines.
- *
- * Render it inside a positioned section. The component fills that section and
- * ignores pointer events, so it never interferes with the section content.
- */
 const GridLines = ({
   className = "",
   lineCount = 5,

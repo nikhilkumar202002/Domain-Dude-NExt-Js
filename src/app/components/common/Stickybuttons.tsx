@@ -22,7 +22,6 @@ const Stickybuttons: React.FC = () => {
     return null;
   }
 
-  // Line 1: Date (e.g. "Fri, Nov 13, 2026")
   const formattedDate = currentDate.toLocaleDateString("en-US", {
     weekday: "short",
     month: "short",
@@ -30,7 +29,6 @@ const Stickybuttons: React.FC = () => {
     year: "numeric",
   });
 
-  // Line 2: Time (e.g. "12:27:10 PM")
   const formattedTime = currentDate.toLocaleTimeString("en-US", {
     hour: "2-digit",
     minute: "2-digit",

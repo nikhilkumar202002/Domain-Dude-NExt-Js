@@ -2,11 +2,9 @@
   position: relative;
   width: 100%;
   min-height: 100vh;
-  /* full screen height */
-  display: flex;
+    display: flex;
   flex-direction: column;
-  /* center vertically */
-  justify-content: center;
+    justify-content: center;
   align-items: center;
   overflow: hidden;
   background-color: #000;
@@ -167,7 +165,6 @@
   text-align: center;
 }
 
-/* ✅ Noise overlay */
 .noise {
   pointer-events: none;
   position: absolute;
@@ -234,8 +231,7 @@
   width: 100%;
   position: absolute;
   bottom: 0;
-  /* Fix to bottom of banner */
-  left: 0;
+    left: 0;
   padding: 20px 0;
 }
 
@@ -321,7 +317,6 @@
 
 }
 
-/* Keep the full hero visible on common 14-inch laptop viewports. */
 @media (min-width: 1201px) and (max-width: 1600px),
 (min-width: 1201px) and (max-height: 900px) {
   .banner-container {
@@ -530,7 +525,6 @@
   }
 }
 
-/* about us section */
 .about-scroll-section {
   position: relative;
   z-index: 10;
@@ -777,12 +771,9 @@
 .about-card-common {
   position: relative;
   background: rgba(255, 255, 255, 0.1);
-  /* 20% white */
-  backdrop-filter: blur(250px);
-  /* background blur */
-  -webkit-backdrop-filter: blur(10px);
-  /* for Safari */
-}
+    backdrop-filter: blur(250px);
+    -webkit-backdrop-filter: blur(10px);
+  }
 
 .about-card-two {
   width: 90%;
@@ -835,8 +826,7 @@
   position: relative;
   width: 100%;
   padding: 150px 0px;
-  /* height: 100vh; */
-  overflow: hidden;
+    overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -855,7 +845,6 @@
   opacity: 80%;
 }
 
-/* Tablets */
 @media (max-width: 1024px) {
   .about-container {
     padding-right: 48px;
@@ -900,7 +889,6 @@
   }
 }
 
-/* Mobile */
 @media (max-width: 768px) {
   .about-container {
     padding-right: 17px;
@@ -971,8 +959,6 @@
   }
 }
 
-/* Service-section */
-
 .service-section-header,
 .portfolio-section-header,
 .testimonial-header {
@@ -1009,12 +995,9 @@
   position: relative;
   width: 400px;
   background: rgba(255, 255, 255, 0.05);
-  /* white with 5% opacity */
-  backdrop-filter: blur(150px);
-  /* background blur */
-  -webkit-backdrop-filter: blur(350px);
-  /* Safari support */
-  border-radius: 30px;
+    backdrop-filter: blur(150px);
+    -webkit-backdrop-filter: blur(350px);
+    border-radius: 30px;
   border: 1px solid #565656;
   height: 550px;
   display: flex;
@@ -1023,8 +1006,7 @@
   padding: 0px 20px 20px;
   overflow: hidden;
   margin: 0 auto;
-  /* optional (looks better) */
-}
+  }
 
 .service-section-card-abtract {
   position: absolute;
@@ -1091,16 +1073,11 @@
 .service-section-card-abtract-two {
   position: absolute;
   top: -50px;
-  /* Adjust vertical alignment if needed */
-  left: auto;
-  /* Override the left: -60px from the base class */
-  right: -55px;
-  /* Position it on the right side (negative to hang off edge) */
-  transform: scaleX(-1);
-  /* Mirror the SVG */
-}
+    left: auto;
+    right: -55px;
+    transform: scaleX(-1);
+  }
 
-/* The Glow Layer */
 .service-section-card::before {
   content: "";
   position: absolute;
@@ -1109,27 +1086,17 @@
   width: 100%;
   height: 100%;
   border-radius: inherit;
-  /* Inherit the 30px radius */
-
-  /* The Magic: Radial gradient centered at mouse coordinates */
-  background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y),
+    background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y),
       rgba(255, 255, 255, 0.1),
-      /* Inner color (glow) */
       transparent 40%
-      /* Outer color (fade out) */
     );
 
   opacity: 0;
-  /* Hidden by default */
-  transition: opacity 0.5s ease;
-  /* Smooth fade in/out */
-  z-index: 2;
-  /* Places it above background but check content visibility */
-  pointer-events: none;
-  /* CRITICAL: Allows you to click links/buttons underneath */
-}
+    transition: opacity 0.5s ease;
+    z-index: 2;
+    pointer-events: none;
+  }
 
-/* Show the glow on hover */
 .service-section-card:hover::before {
   opacity: 1;
 }
@@ -1140,7 +1107,6 @@
   position: relative;
 }
 
-/* --- Custom Navigation Buttons --- */
 .custom-swiper-btn {
   position: absolute;
   top: 50%;
@@ -1150,10 +1116,8 @@
   height: 50px;
   border-radius: 50%;
   background-color: white;
-  /* White Background */
-  color: black;
-  /* Black Icon */
-  border: none;
+    color: black;
+    border: none;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1162,51 +1126,39 @@
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
   transition: all 0.3s ease;
 
-  /* Hide by default */
-  opacity: 0;
+    opacity: 0;
   visibility: hidden;
 }
 
-/* Hover Effect: Show buttons when hovering the wrapper */
 .service-section-card-wrapper:hover .custom-swiper-btn {
   opacity: 1;
   visibility: visible;
 }
 
-/* Positioning */
 .prev-btn {
   left: -25px;
-  /* Half overlapping */
-}
+  }
 
 .next-btn {
   right: -25px;
-  /* Half overlapping */
-}
+  }
 
-/* When at the beginning (isBeginning = true), 
-   the Left Arrow (.prev-btn.disabled) gets low opacity 
-*/
 .prev-btn.disabled {
   opacity: 0.3 !important;
-  /* Override the hover opacity */
-  cursor: default;
+    cursor: default;
   pointer-events: none;
 }
 
-/* Optional: Same logic for Right Arrow at the end */
 .next-btn.disabled {
   opacity: 0.3 !important;
   cursor: default;
   pointer-events: none;
 }
 
-/* Swiper Padding adjustment so arrows don't overlap content too much */
 .service-swiper {
   padding: 20px 0;
 }
 
-/* Responsive: On mobile, maybe keep arrows inside or hidden */
 @media (max-width: 768px) {
   .prev-btn {
     left: 10px;
@@ -1245,41 +1197,24 @@
   justify-content: center;
 }
 
-/* .service-section-bg-image{
-  position: absolute;
-  bottom: -150px;      
-  left: -150px;       
-  transform: scaleX(-1);
-  right: auto;
-} */
-
-/* Portfolio section */
-
 .portfolio-section-portfolio-item {
   width: 100%;
   height: 550px;
-  /* REQUIRED: Keeps the zoomed image inside the box */
-  overflow: hidden;
-  /* MOVED: Border radius should be on the container to mask the image properly */
-  border-radius: 20px;
+    overflow: hidden;
+    border-radius: 20px;
 }
 
 .portfolio-section-portfolio-item img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* REMOVED: Border radius is now on the parent container */
-  /* REQUIRED: Makes the zoom smooth */
-  transition: transform 0.5s ease;
+      transition: transform 0.5s ease;
 }
 
-/* The Hover Effect */
 .portfolio-section-portfolio-item:hover img {
   transform: scale(1.1);
-  /* Zooms in 10% */
-}
+  }
 
-/* Your other classes remain largely the same */
 .portfolio-section-portfolio-item.center {
   width: 100%;
   height: 265px;
@@ -1290,7 +1225,6 @@
   height: 400px;
 }
 
-/* Redundant rules for .second img can be removed if they are the same as the base img class */
 .portfolio-section-portfolio-item.second img {
   width: 100%;
   height: 100%;
@@ -1318,13 +1252,10 @@
   z-index: 0;
 }
 
-/* Add this to ensure content sits above the background */
 .portfolio-container {
   position: relative;
   z-index: 1;
 }
-
-/* Testimonial Section */
 
 .testimonial-container {
   width: 100%;
@@ -1335,25 +1266,20 @@
   margin-top: 40px;
   overflow: hidden;
   display: block;
-  /* Ensures it takes up space */
-}
+  }
 
 .testimonial-swiper {
   width: 100%;
   padding-bottom: 20px;
-  /* Prevents cutting off shadows/borders */
-}
+  }
 
 .testimonial-card {
   position: relative;
   width: 100%;
   background: rgba(255, 255, 255, 0.05);
-  /* white with 5% opacity */
-  backdrop-filter: blur(150px);
-  /* background blur */
-  -webkit-backdrop-filter: blur(350px);
-  /* Safari support */
-  border-radius: 30px;
+    backdrop-filter: blur(150px);
+    -webkit-backdrop-filter: blur(350px);
+    border-radius: 30px;
   border: 1px solid #565656;
   display: flex;
   flex-direction: column;
@@ -1397,8 +1323,7 @@
 .left-arrow,
 .right-arrow {
   border: none;
-  /* Remove default button border */
-  font-size: 22px;
+    font-size: 22px;
   color: black;
   cursor: pointer;
   background-color: white;
@@ -1424,8 +1349,7 @@
 }
 
 .testimonial-footer-google {
-  /* --- Existing Styles --- */
-  display: flex;
+    display: flex;
   align-items: center;
   gap: 10px;
   background: rgba(255, 255, 255, 0.05);
@@ -1439,7 +1363,6 @@
   cursor: pointer;
 }
 
-/* The Glow Layer */
 .testimonial-footer-google::before {
   content: "";
   position: absolute;
@@ -1450,25 +1373,19 @@
   border-radius: inherit;
   background: radial-gradient(300px circle at var(--mouse-x) var(--mouse-y),
       rgba(255, 255, 255, 0.15),
-      /* Glow color */
       transparent 50%
-      /* Fade out */
     );
 
   opacity: 0;
-  /* Hidden by default */
-  transition: opacity 0.5s ease;
+    transition: opacity 0.5s ease;
   z-index: 1;
-  /* Sits above background color */
-  pointer-events: none;
+    pointer-events: none;
 }
 
-/* Show glow on hover */
 .testimonial-footer-google:hover::before {
   opacity: 1;
 }
 
-/* Ensure text/icons sit ON TOP of the glow */
 .testimonial-footer-google .google-icon,
 .testimonial-footer-google .google-review-text {
   position: relative;
@@ -1491,15 +1408,12 @@
 .swiper-slide {
   height: auto;
   display: flex;
-  /* Ensures the card stretches to fill the slide height */
-}
+  }
 
-/* Arrow Hover Effects */
 .left-arrow:hover,
 .right-arrow:hover {
   background-color: #0054FF;
-  /* Use your primary color */
-  color: white;
+    color: white;
 }
 
 .testimonial-section {
@@ -1507,8 +1421,6 @@
   padding: 0 0 100px;
   overflow: hidden;
 }
-
-/* Faq styles */
 
 .faq-header h2 {
   font-size: 56px;
@@ -1532,25 +1444,18 @@
   padding: 200px 0px;
 }
 
-/* --- LAYOUT & STICKY LOGIC --- */
-
-/* 1. Ensure the grid aligns items at the start so sticky works */
 .faq-flex-box {
   align-items: start;
   position: relative;
 }
 
-/* 2. The Sticky Left Column */
 .faq-left-content {
   position: -webkit-sticky;
-  /* Safari */
-  position: sticky;
+    position: sticky;
   top: 100px;
-  /* Adjust this value based on your Navbar height */
-  height: fit-content;
+    height: fit-content;
 }
 
-/* --- EXISTING STYLES (Keep your border/glow logic) --- */
 .faq-accoridan-header h3 {
   font-size: 20px;
   font-weight: 400;
@@ -1585,7 +1490,6 @@
   margin: 0;
 }
 
-/* --- GLOWING MOVING BORDER LOGIC (From your code) --- */
 .faq-accordian-items {
   padding: 30px;
   border-radius: 25px;
@@ -1616,8 +1520,7 @@
   position: absolute;
   inset: 1.5px;
   background: white;
-  /* Important: This stays white for the card background */
-  border-radius: 23px;
+    border-radius: 23px;
   z-index: -1;
 }
 
@@ -1687,7 +1590,6 @@
   }
 }
 
-/* Service accordion showcase */
 .service-showcase {
   width: 100%;
   max-width: none;
@@ -1973,7 +1875,6 @@
   }
 }
 
-/* Simple services grid */
 .service-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2196,7 +2097,6 @@
   }
 }
 
-/* Editorial scroll portfolio inspired by the referenced NVRMND work section. */
 .portfolio-editorial {
   position: relative;
   z-index: 10;
@@ -2228,8 +2128,7 @@
   min-height: calc(100vh - 180px);
   flex-direction: column;
   justify-content: flex-start;
-  /* gap: 22px; */
-  padding-bottom: 36px;
+    padding-bottom: 36px;
 }
 
 .portfolio-editorial-label {
@@ -2508,15 +2407,12 @@
   }
 }
 
-/* Tools Section styles */
-
 .tools {
   background-color: white;
   font-family: var(--font-neue);
   width: 100%;
   padding: 150px 0px;
-  /* padding: 150px 0px; */
-}
+  }
 
 .container.tools-container {
   width: 100%;
@@ -2573,7 +2469,6 @@
   isolation: isolate;
 }
 
-/* --- BORDER ANIMATION (FAQ STYLE) --- */
 .tools-header-card::before {
   content: '';
   position: absolute;
@@ -2625,12 +2520,10 @@
   padding-top: 25px;
 }
 
-/* Card 1 → Clockwise */
 .tools-header-card:nth-child(1)::before {
   animation: rotate-border 3s linear infinite;
 }
 
-/* Card 2 → Anti-Clockwise */
 .tools-header-card:nth-child(2)::before {
   animation: rotate-border-reverse 3s linear infinite;
 }

@@ -5,21 +5,17 @@ export interface StoryService {
 
 export interface StoryChapter {
   id: string;
-  /** Big label shown on the rail side: a year or a short word */
   marker: string;
   tag: string;
   title: string;
   soft?: string;
   paragraphs: string[];
-  /** Optional emphasised closing line */
   highlight?: string;
-  /** Optional "from → to" transition (rename, team growth…) */
   shift?: {
     from: string;
     to: string;
     caption: string;
     count?: { from: number; to: number };
-    /** Show the Domain Dude logo instead of the `to` text */
     logo?: boolean;
   };
   services?: StoryService[];

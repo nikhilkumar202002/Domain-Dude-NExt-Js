@@ -24,7 +24,6 @@ const neueMontreal = localFont({
   display: 'swap',
 });
 
-// ✅ Inter (Google)
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
@@ -35,7 +34,7 @@ const petitFormal = Petit_Formal_Script({
   weight: "400",
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-petit",   // add this line
+  variable: "--font-petit",
 });
 
 export const metadata: Metadata = {

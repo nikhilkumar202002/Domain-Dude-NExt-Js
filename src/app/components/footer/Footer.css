@@ -1,11 +1,7 @@
-/* =========================================
-   1. Footer Layout & Background Effects
-   ========================================= */
 .footer-section {
   position: relative;
   padding: 60px 0 0px;
-  overflow: hidden; /* Prevents the glow from causing scrollbars */
-  z-index: 1;
+  overflow: hidden;   z-index: 1;
 }
 
 .footer-container {
@@ -13,7 +9,6 @@
   z-index: 2;
 }
 
-/* Northern Lights / Bottom Glow Effect */
 .footer-section::before {
   content: "";
   position: absolute;
@@ -23,13 +18,12 @@
   width: 1000px;
   height: 700px;
   
-  /* Multi-color Gradient */
-  background: radial-gradient(
+    background: radial-gradient(
     circle,
-    rgba(0, 212, 255, 0.5) 0%,   /* Bright Cyan Core */
-    rgba(0, 84, 255, 0.5) 30%,   /* Primary Blue */
-    rgba(75, 0, 130, 0.3) 60%,   /* Deep Indigo */
-    transparent 80%              /* Fade out */
+    rgba(0, 212, 255, 0.5) 0%,
+    rgba(0, 84, 255, 0.5) 30%,
+    rgba(75, 0, 130, 0.3) 60%,
+    transparent 80%
   );
 
   filter: blur(120px);
@@ -37,20 +31,15 @@
   z-index: -1;
 }
 
-/* =========================================
-   2. Footer Top Section (Tagline, Logo, CTA)
-   ========================================= */
 .footer-top {
   display: grid;
-  grid-template-columns: 1fr 2fr; /* Logo takes 1 part, CTA takes 2 parts */
-  align-items: center; 
+  grid-template-columns: 1fr 2fr;   align-items: center; 
   gap: 40px;
   width: 100%;
   padding: 50px 0 80px;
   border-bottom: 1px solid rgb(49, 49, 49);
 }
 
-/* Tagline (Large Text) */
 .footer-top-tagline {
   display: flex;
   flex-direction: column;
@@ -74,7 +63,6 @@
   color: var(--primary, #0054ff);
 }
 
-/* Logo */
 .footer-logo-bottom {
   width: 100%;
 }
@@ -85,13 +73,11 @@
   object-fit: contain;
 }
 
-/* Call to Action (CTA) & Button Area */
 .footer-top-cta {
   display: flex;
   flex-direction: column;
   padding-top: 15px;
-  align-items: flex-end; /* Pushes content to right */
-  text-align: right;
+  align-items: flex-end;   text-align: right;
   justify-content: center;
 }
 
@@ -102,15 +88,11 @@
   font-family: var(--font-neue);
 }
 
-/* Fix for nested wrapper if present */
 .footer-top-cta .footer-top-cta {
   align-items: flex-end;
   width: 100%;
 }
 
-/* =========================================
-   3. Main Columns (Links & Text)
-   ========================================= */
 .footer-row {
   padding: 50px 0px;
 }
@@ -132,7 +114,6 @@
   line-height: 1.6;
 }
 
-/* Link Lists */
 .footer-col-items {
   display: flex;
   flex-direction: column;
@@ -153,7 +134,6 @@
   transform: translateX(5px);
 }
 
-/* Flex layouts within columns (e.g. Icon + Text) */
 .footer-col-flex {
   display: flex;
   align-items: center;
@@ -187,7 +167,6 @@
   font-size: 15px;
 }
 
-/* Text utility classes */
 .footer-col-text {
   font-size: 16px;
   font-weight: 400 !important;
@@ -203,9 +182,6 @@
   gap: 12px;
 }
 
-/* =========================================
-   4. Contact Section (Email, Phone, Address)
-   ========================================= */
 .footer-contact-section {
   border-top: 1px solid rgb(49, 49, 49);
   padding: 50px 0px 50px;
@@ -213,8 +189,7 @@
 
 .footer-contact-flex {
   display: grid;
-  grid-template-columns: 1fr 1fr 2fr; /* Desktop Layout */
-  gap: 40px;
+  grid-template-columns: 1fr 1fr 2fr;   gap: 40px;
   width: 100%;
 }
 
@@ -236,9 +211,6 @@
   color: rgb(109, 109, 109);
 }
 
-/* =========================================
-   5. Copyright & Social Section
-   ========================================= */
 .footer-copyright {
   padding: 50px 0px 0px;
   border-top: 1px solid rgb(49, 49, 49);
@@ -302,7 +274,6 @@
   font-weight: 400;
 }
 
-/* Social Icons */
 .footer-copyright-social {
   display: flex;
   gap: 8px;
@@ -331,11 +302,6 @@
 .footer-top-btn{
     padding-top: 10px;
 }
-/* =========================================
-   6. Media Queries (Responsive)
-   ========================================= */
-
-/* --- Tablet (max-width: 1024px) --- */
 @media (max-width: 1024px) {
   .footer-section {
     padding: 50px 0 20px;
@@ -353,8 +319,6 @@
   }
 }
 
-/* --- Small Tablet / Large Phone (max-width: 900px) --- */
-/* Handles the Contact Section Grid change */
 @media (max-width: 900px) {
   .footer-contact-flex {
     grid-template-columns: 1fr 1fr; 
@@ -362,33 +326,28 @@
     gap: 40px;
   }
 
-  /* 1. Email Item -> Row 1, Column 1 (Top Left) */
-  .footer-contact-item:nth-child(1) {
+    .footer-contact-item:nth-child(1) {
     grid-column: 1;
     grid-row: 1;
   }
 
-  /* 2. Phone Item -> Row 2, Column 1 (Bottom Left) */
-  .footer-contact-item:nth-child(2) {
+    .footer-contact-item:nth-child(2) {
     grid-column: 1;
     grid-row: 2;
   }
 
-  /* 3. Address Item -> Column 2, Spans both rows (Right Side) */
-  .footer-contact-item:nth-child(3) {
+    .footer-contact-item:nth-child(3) {
     grid-column: 2;
     grid-row: 1 / span 2; 
   }
 }
 
-/* --- Mobile (max-width: 768px) --- */
 @media (max-width: 768px) {
   .footer-section {
     padding: 40px 0 20px;
   }
 
-  /* Stack Top Section */
-  .footer-top {
+    .footer-top {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -396,27 +355,22 @@
     gap: 30px;
   }
 
-  /* Center Logo */
-  .footer-logo-bottom {
+    .footer-logo-bottom {
     display: flex;
-    justify-content: center; /* Important for centering logo */
-    width: 100%;
+    justify-content: center;     width: 100%;
   }
 
-  /* Center CTA */
-  .footer-top-cta {
+    .footer-top-cta {
     align-items: center;
     text-align: center;
   }
 
-  /* Stack Main Columns */
-  .footer-col {
+    .footer-col {
     display: flex;
     flex-direction: column;
   }
 
-  /* Copyright Adjustments */
-  .footer-copyright {
+    .footer-copyright {
     margin-top: 30px;
   }
 
@@ -458,10 +412,8 @@
   }
 }
 
-/* --- Small Mobile (max-width: 400px) --- */
 @media (max-width: 400px) {
-  /* Stack Contact Items Vertically */
-  .footer-contact-flex {
+    .footer-contact-flex {
     grid-template-columns: 1fr; 
   }
   

@@ -93,14 +93,12 @@ const services = [
   "Maintenance",
 ];
 
-
 const splitWords = (text: string, accent = false, startKey = 0) =>
   text.split(/\s+/).filter(Boolean).map((word, i) => (
     <React.Fragment key={startKey + i}>
       <span className={`dda-w${accent ? " dda-w--accent" : ""}`}>{word}</span>{" "}
     </React.Fragment>
   ));
-
 
 const Aboutsection = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -135,7 +133,6 @@ const Aboutsection = () => {
         },
       });
 
-      // 2. Cards fade up once, staggered by --d, and their line art draws in.
       const io = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -174,7 +171,6 @@ const Aboutsection = () => {
         </p>
 
         <div className="dda-bento">
-          {/* Lead card */}
           <article className="dda-card dda-card--lead" data-reveal>
             <div className="dda-avatars" role="img" aria-label="The Domain Dude team">
               {team.map((m) => (
@@ -209,7 +205,6 @@ const Aboutsection = () => {
             </div>
           </article>
 
-          {/* Numbered cards */}
           {cards.map((c, i) => (
             <article
               key={c.no}
@@ -239,7 +234,6 @@ const Aboutsection = () => {
             </article>
           ))}
 
-          {/* Full-width marquee card */}
           <article className="dda-card dda-card--full" data-reveal>
             <h3 className="dda-heading">
               What we do.

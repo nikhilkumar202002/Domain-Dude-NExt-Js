@@ -115,7 +115,6 @@ export const FlowAnimation: React.FC<FlowAnimationProps> = ({
       mouse.y = -1000;
     };
 
-    // Attach mouse movement listeners to container or parent section for subtle hover response
     const parentSection = container.closest("section") || container;
     parentSection.addEventListener("mousemove", handlePointerMove as EventListener);
     parentSection.addEventListener("mouseleave", handlePointerLeave);
@@ -125,7 +124,6 @@ export const FlowAnimation: React.FC<FlowAnimationProps> = ({
     window.addEventListener("resize", resize);
     resize();
 
-    // Helper: Cubic Bezier calculation
     const getBezierPoint = (
       t: number,
       p0: { x: number; y: number },
@@ -151,7 +149,6 @@ export const FlowAnimation: React.FC<FlowAnimationProps> = ({
       const centerX = width * 0.5;
       const centerY = height * 0.5;
 
-      // Render central gateway subtle convergence glow
       const pulse = Math.sin(Date.now() * 0.0025) * 0.15 + 0.85;
       const centerGlow = ctx.createRadialGradient(
         centerX,
@@ -171,7 +168,6 @@ export const FlowAnimation: React.FC<FlowAnimationProps> = ({
       ctx.arc(centerX, centerY, 140 * pulse, 0, Math.PI * 2);
       ctx.fill();
 
-      // Render paths and streaming particles
       paths.forEach((path) => {
         const p0 = { x: path.isLeft ? 0 : width, y: path.startY };
         const p1 = {
@@ -184,7 +180,6 @@ export const FlowAnimation: React.FC<FlowAnimationProps> = ({
         };
         const p3 = { x: centerX, y: centerY };
 
-        // Draw dotted/dashed flow curve
         ctx.beginPath();
         ctx.moveTo(p0.x, p0.y);
         ctx.bezierCurveTo(p1.x, p1.y, p2.x, p2.y, p3.x, p3.y);
@@ -194,12 +189,10 @@ export const FlowAnimation: React.FC<FlowAnimationProps> = ({
         ctx.stroke();
         ctx.setLineDash([]);
 
-        // Animate particles along the curve
         path.particles.forEach((p) => {
           p.t += p.speed;
           if (p.t > 1) {
             p.t = 0;
-            // Subtle wandering on reset for organic flow
             path.startY = path.baseStartY + (Math.random() - 0.5) * 16;
           }
 
@@ -208,7 +201,6 @@ export const FlowAnimation: React.FC<FlowAnimationProps> = ({
           let dxTotal = 0;
           let dyTotal = 0;
 
-          // Mouse proximity interaction
           if (mouse.active) {
             const mdx = pos.x - mouse.x;
             const mdy = pos.y - mouse.y;
@@ -223,7 +215,6 @@ export const FlowAnimation: React.FC<FlowAnimationProps> = ({
           pos.x += dxTotal;
           pos.y += dyTotal;
 
-          // Particle glow & rendering
           ctx.save();
           if (p.isAccent) {
             ctx.shadowBlur = 8;
@@ -235,7 +226,6 @@ export const FlowAnimation: React.FC<FlowAnimationProps> = ({
             ctx.fillStyle = particleColor;
           }
 
-          // Subtle size scale as it converges to center
           const scale = 0.7 + (1 - p.t) * 0.5;
           const halfSize = (p.size * scale) / 2;
 
@@ -279,7 +269,6 @@ export const FlowAnimation: React.FC<FlowAnimationProps> = ({
       }}
       aria-hidden="true"
     >
-      {/* Ambient background glow orbs matching SaaS hero styling */}
       <div className="absolute -right-32 top-8 w-[480px] h-[480px] rounded-full bg-cyan-500/12 blur-[90px]" />
       <div className="absolute -left-32 bottom-8 w-[440px] h-[440px] rounded-full bg-blue-600/12 blur-[90px]" />
 

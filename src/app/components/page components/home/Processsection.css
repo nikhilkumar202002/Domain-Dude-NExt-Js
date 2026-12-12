@@ -1,9 +1,3 @@
-/* =======================================================
-   How it works — pinned process dial
-   Without .is-dial: heading + plain list of steps.
-   With .is-dial (set by Processsection.tsx): a tall scroll track with a
-   sticky stage — dial on the left, steps through the middle, dots right.
-======================================================= */
 .pdl {
   --pdl-blue: var(--primary, #0054ff);
   --pdl-blue-soft: #5a86ff;
@@ -44,7 +38,6 @@
   z-index: 0;
 }
 
-/* ---------- Top bar ---------- */
 .pdl-top {
   display: flex;
   flex-wrap: wrap;
@@ -94,7 +87,6 @@
   display: none;
 }
 
-/* ---------- Steps (plain list) ---------- */
 .pdl-steps {
   position: relative;
   z-index: 2;
@@ -168,9 +160,6 @@
   transform: translateX(4px);
 }
 
-/* =======================================================
-   Dial mode
-======================================================= */
 .pdl.is-dial {
   height: 520vh;
   height: 520svh;
@@ -181,8 +170,7 @@
   height: 100vh;
   height: 100svh;
   padding: 0;
-  /* dot field sits on the pinned stage so it holds still */
-  background:
+    background:
     radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.2px) 0 0 / 24px 24px,
     radial-gradient(60% 60% at 85% 70%, rgba(0, 84, 255, 0.12), transparent 70%),
     var(--pdl-canvas);
@@ -224,9 +212,6 @@
   --dot-color: #0054ff;
 }
 
-/* the dial: a ring mostly off the left edge, step numbers on it. The
-   wheel turns by --step-angle per step, so the active number always sits
-   at 3 o'clock, level with the step. */
 .is-dial .pdl-dial {
   --r: clamp(15rem, 26vw, 27rem);
   --cx: calc(var(--r) * -0.42);
@@ -294,9 +279,6 @@
   scale: 1.2;
 }
 
-/* Narrower screens: the dial becomes a wide arc across the top (centre
-   far above the screen), active number at its lowest point. --dial-dir
-   flips the turn direction. Dots below it, then the step. */
 @media (max-width: 1023.98px) {
   .is-dial .pdl-stage {
     --arc-y: calc(var(--pdl-header-h) + 3.5rem);
@@ -325,8 +307,7 @@
     transform: rotate(-90deg) translate(-50%, -0.3125rem);
     font-size: 1.25rem;
   }
-  /* the arc does the labelling here */
-  .is-dial .pdl-top {
+    .is-dial .pdl-top {
     position: absolute !important;
     width: 1px;
     height: 1px;

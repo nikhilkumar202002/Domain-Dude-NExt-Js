@@ -1,7 +1,3 @@
-/* =======================================================
-   About — word-sweep statement + bento grid
-   (sweep & reveal driven from Aboutsection.tsx)
-======================================================= */
 .dda {
   --dda-blue: var(--primary, #0054ff);
   --dda-blue-soft: #5a86ff;
@@ -25,7 +21,6 @@
   z-index: 5;
 }
 
-/* override the legacy .about-scroll-section padding in Home.css */
 .dda.about-scroll-section {
   padding: clamp(80px, 9vw, 140px) 0;
   margin: 0;
@@ -68,7 +63,6 @@
   color: var(--dda-ink-soft);
 }
 
-/* ---------- Statement: words fill from soft to ink ---------- */
 .dda-statement {
   max-width: 34ch;
   margin: 0 0 clamp(64px, 7vw, 112px);
@@ -90,7 +84,6 @@
   color: var(--dda-blue-soft);
 }
 
-/* ---------- Bento grid ---------- */
 .dda-bento {
   display: grid;
   gap: var(--dda-gap);
@@ -167,7 +160,6 @@
   color: var(--dda-blue-soft);
 }
 
-/* lead card */
 .dda-card--lead {
   justify-content: space-between;
   gap: clamp(32px, 3.4vw, 64px);
@@ -220,7 +212,6 @@
   gap: 12px;
 }
 
-/* button: label rolls up on hover, arrow nudges */
 .dda-btn {
   display: inline-flex;
   align-items: center;
@@ -269,7 +260,6 @@
   transform: rotate(45deg);
 }
 
-/* full-width marquee card */
 .dda-card--full {
   grid-column: 1 / -1;
   gap: clamp(24px, 2.4vw, 40px);
@@ -310,7 +300,6 @@
   font-size: 0.9375rem;
 }
 
-/* ---------- Reveal on scroll (only once JS is ready) ---------- */
 .dda.is-ready [data-reveal] {
   opacity: 0;
   transform: translateY(1.5rem);
@@ -326,7 +315,6 @@
   transform: none;
 }
 
-/* line art draws itself in */
 .dda-card-art :is(path, rect, circle) {
   stroke-dasharray: 160;
   stroke-dashoffset: 0;

@@ -1,10 +1,6 @@
-/* =======================================================
-   Our Story — banner + scroll-driven timeline
-   (animation driven from OurStoryBanner.tsx / StoryTimeline.tsx)
-======================================================= */
 .dds {
   --dds-blue: var(--primary, #0054ff);
-  --dds-blue-soft: #5a86ff;
+  --dds-blue-soft: var(--primary, #0054ff);
   --dds-cyan: var(--secondary, #0daaff);
   --dds-ink: #ffffff;
   --dds-ink-soft: #8a8a8a;
@@ -60,61 +56,58 @@
   color: var(--dds-ink-soft);
 }
 
-/* =======================================================
-   Banner
-======================================================= */
 .dds-hero {
   min-height: 100svh;
   display: flex;
-  align-items: flex-end;
-  padding: clamp(140px, 14vw, 200px) 0 clamp(48px, 5vw, 80px);
+  align-items: center;
+  justify-content: center;
+  padding: clamp(120px, 12vw, 160px) 0 clamp(80px, 8vw, 120px);
 }
 
-.dds-hero-glow {
-  position: absolute;
-  right: -10%;
-  top: -10%;
-  width: min(1000px, 110vw);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 50% 50%, rgba(0, 84, 255, 0.5) 0%, rgba(13, 170, 255, 0.14) 35%, transparent 65%);
-  filter: blur(40px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* ---------- brand mark ---------- */
-.dds-mark {
-  position: absolute;
-  top: clamp(110px, 13vh, 160px);
-  right: clamp(-60px, -2vw, 0px);
-  width: clamp(320px, 42vw, 760px);
-  aspect-ratio: 294 / 211;
-  z-index: 1;
-  pointer-events: none;
-}
-.dds-mark-part {
+.dds-bubbles {
   position: absolute;
   inset: 0;
-  will-change: transform;
+  z-index: 0;
+  pointer-events: none;
 }
-.dds-mark-svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+.dds-bubble {
+  position: absolute;
+  width: clamp(320px, 42vw, 600px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.6;
+  mix-blend-mode: screen;
+  translate: -50% -50%;
+}
+.dds-bubble--1 {
+  left: 30%;
+  top: 40%;
+  background: radial-gradient(circle, var(--primary, #0054ff) 0%, transparent 70%);
+}
+.dds-bubble--2 {
+  left: 70%;
+  top: 55%;
+  background: radial-gradient(circle, var(--secondary, #0daaff) 0%, transparent 70%);
+}
+.dds-bubble--3 {
+  left: 50%;
+  top: 80%;
+  background: radial-gradient(circle, var(--third, #97e4ff) 0%, transparent 70%);
+  opacity: 0.4;
 }
 
-/* ---------- copy ---------- */
 .dds-hero-copy {
   position: relative;
   z-index: 2;
-  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .dds-hero-title {
-  max-width: 15ch;
+  max-width: 18ch;
   margin: 0;
   font-family: var(--font-neue), sans-serif;
   font-weight: 500;
@@ -137,57 +130,18 @@
 .dds-hero-word:not(:last-child) {
   margin-right: 0.24em;
 }
-/* the last three words ("resilience and innovation.") in soft blue */
-.dds-hero-word:nth-last-child(-n + 3) > span {
-  color: var(--dds-blue-soft);
-}
-
-.dds-hero-foot {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: clamp(16px, 1.6vw, 24px);
-  margin-top: clamp(40px, 5vw, 72px);
-}
-.dds-hero-rule {
-  display: block;
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.35));
-  transform-origin: left center;
+.dds-hero-word.is-accent > span {
+  color: var(--primary, #0054ff);
 }
 
 .dds-hero-sub {
-  max-width: 24rem;
-  margin: 0;
-  color: var(--dds-ink-soft);
+  max-width: 34rem;
+  margin: clamp(20px, 2vw, 28px) 0 0;
+  color: var(--text, #bebebe);
   font-size: 18px;
   line-height: 1.5;
-  text-align: left;
 }
 
-@media (max-width: 1024px) {
-  .dds-hero {
-    padding-top: 120px;
-  }
-  .dds-mark {
-    top: 110px;
-    right: -6vw;
-    width: min(62vw, 520px);
-  }
-  .dds-hero-foot {
-    align-items: flex-start;
-  }
-}
-@media (max-width: 720px) {
-  .dds-mark {
-    top: 100px;
-    right: -10vw;
-    width: 78vw;
-  }
-}
-
-/* headline + subtitle sizes mirror the home banner (Home.css) */
 @media (min-width: 1201px) and (max-width: 1600px),
 (min-width: 1201px) and (max-height: 900px) {
   .dds-hero-title { font-size: clamp(44px, 3.75vw, 56px); line-height: 1.1; }
@@ -210,9 +164,6 @@
   .dds-hero-sub { font-size: 13px; }
 }
 
-/* =======================================================
-   Timeline
-======================================================= */
 .dds-tl {
   padding: clamp(80px, 9vw, 140px) 0 clamp(100px, 10vw, 160px);
   --rail-x: 50%;
@@ -236,7 +187,6 @@
   color: rgba(255, 255, 255, 0.2);
 }
 
-/* ---------- track & rail ---------- */
 .dds-track {
   position: relative;
 }
@@ -255,7 +205,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(180deg, var(--dds-blue) 0%, var(--dds-cyan) 60%, #97e4ff 100%);
+  background: linear-gradient(180deg, var(--dds-blue) 0%, var(--dds-cyan) 60%, var(--third, #97e4ff) 100%);
   transform-origin: top center;
   box-shadow: 0 0 18px rgba(0, 84, 255, 0.6);
 }
@@ -286,7 +236,6 @@
   gap: clamp(72px, 9vw, 160px);
 }
 
-/* ---------- chapter ---------- */
 .dds-ch {
   position: relative;
   display: grid;
@@ -335,7 +284,6 @@
   color: var(--dds-blue);
 }
 
-/* huge faint marker drifting behind the card */
 .dds-ch-ghost {
   position: absolute;
   top: 10%;
@@ -355,7 +303,6 @@
   left: -40%;
 }
 
-/* node on the rail */
 .dds-node {
   grid-column: 2;
   grid-row: 1;
@@ -406,7 +353,6 @@
   100% { opacity: 0; transform: scale(2.8); }
 }
 
-/* ---------- card ---------- */
 .dds-card {
   grid-column: 3;
   grid-row: 1;
@@ -484,7 +430,6 @@
   line-height: 1.5 !important;
 }
 
-/* ---------- shift (from → to) ---------- */
 .dds-shift {
   display: grid;
   gap: 0.6rem;
@@ -532,7 +477,6 @@
   color: var(--dds-ink-soft);
 }
 
-/* ---------- services grid ---------- */
 .dds-svcs {
   list-style: none;
   margin: 0.25rem 0;
@@ -574,7 +518,6 @@
   color: var(--dds-ink-soft);
 }
 
-/* ---------- pull quote ---------- */
 .dds-quote {
   position: relative;
   margin: 0.5rem 0;
@@ -610,7 +553,6 @@
   display: inline-block;
 }
 
-/* ---------- vision list ---------- */
 .dds-vision {
   list-style: none;
   margin: 0.25rem 0 0;
@@ -639,7 +581,6 @@
   padding-left: 0.5rem;
 }
 
-/* ---------- closing ---------- */
 .dds-end {
   position: relative;
   display: flex;
@@ -691,9 +632,6 @@
   font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
 }
 
-/* =======================================================
-   Tablet & mobile: rail on the left, marker above the card
-======================================================= */
 @media (max-width: 1023px) {
   .dds-tl {
     --rail-x: 15px;

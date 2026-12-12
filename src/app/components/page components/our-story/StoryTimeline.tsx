@@ -13,15 +13,6 @@ import "./OurStory.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/* -------------------------------------------------------
-   Our Story: scroll-driven timeline.
-   - the centre rail fills as you scroll, a glowing head rides its tip
-   - each chapter's node lights up when the head reaches it
-   - the big outlined marker (year / word) fills with colour
-   - cards rise in and their content staggers after them
-   Reduced motion: everything is shown statically.
-------------------------------------------------------- */
-
 const pad = (n: number) => String(n).padStart(2, "0");
 
 const words = (text: string, className: string) =>
@@ -50,7 +41,6 @@ const StoryTimeline = () => {
 
           section.classList.add("is-motion");
 
-          /* 1. Opening statement: words light up as it scrolls through */
           gsap.to(".dds-w", {
             color: "#ffffff",
             stagger: 0.1,
@@ -63,7 +53,6 @@ const StoryTimeline = () => {
             },
           });
 
-          /* 2. Rail fill + glowing head */
           const track = section.querySelector<HTMLElement>(".dds-track")!;
           gsap
             .timeline({
@@ -77,14 +66,12 @@ const StoryTimeline = () => {
             .fromTo(".dds-rail-fill", { scaleY: 0 }, { scaleY: 1, ease: "none" }, 0)
             .fromTo(".dds-rail-head", { top: "0%" }, { top: "100%", ease: "none" }, 0);
 
-          /* 3. Per chapter */
           gsap.utils.toArray<HTMLElement>(".dds-ch").forEach((ch) => {
             const card = ch.querySelector<HTMLElement>(".dds-card")!;
             const fill = ch.querySelector<HTMLElement>(".dds-ch-fill");
             const outline = ch.querySelector<HTMLElement>(".dds-ch-outline");
             const flipped = ch.classList.contains("is-flip");
 
-            // node switches on when the rail head passes it
             ScrollTrigger.create({
               trigger: ch,
               start: "top+=32 55%",
@@ -92,7 +79,6 @@ const StoryTimeline = () => {
               onLeaveBack: () => ch.classList.remove("is-active"),
             });
 
-            // marker: slides in, then fills with colour bottom-up as you scroll
             if (outline) {
               gsap.from(outline.parentElement, {
                 x: desktop ? (flipped ? 80 : -80) : 0,
@@ -115,7 +101,6 @@ const StoryTimeline = () => {
               );
             }
 
-            // card rises in, tilting back to flat
             const tl = gsap.timeline({
               scrollTrigger: { trigger: card, start: "top 85%", once: true },
             });
@@ -142,7 +127,6 @@ const StoryTimeline = () => {
               );
             }
 
-            // CrustnCore → Domain Dude / 2 → 10
             const shift = card.querySelector<HTMLElement>(".dds-shift");
             if (shift) {
               const counter = shift.querySelector<HTMLElement>("[data-count-to]");
@@ -187,7 +171,6 @@ const StoryTimeline = () => {
               }
             }
 
-            // pull quote: words rise one by one
             const qWords = card.querySelectorAll(".dds-qw");
             if (qWords.length) {
               gsap.from(qWords, {
@@ -200,7 +183,6 @@ const StoryTimeline = () => {
               });
             }
 
-            // ghost marker parallax (desktop only)
             const ghost = ch.querySelector(".dds-ch-ghost");
             if (ghost && desktop) {
               gsap.fromTo(
@@ -215,7 +197,6 @@ const StoryTimeline = () => {
             }
           });
 
-          /* 4. Closing */
           const endTl = gsap.timeline({
             scrollTrigger: { trigger: ".dds-end", start: "top 75%", once: true },
           });
@@ -232,7 +213,6 @@ const StoryTimeline = () => {
         }
       );
 
-      // fonts can shift layout after first paint
       document.fonts?.ready.then(() => ScrollTrigger.refresh());
     },
     { scope: sectionRef }

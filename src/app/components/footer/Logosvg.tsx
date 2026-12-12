@@ -4,7 +4,6 @@ const Logosvg = () => {
   return (
     <>
 <svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 307.78 218.37">
-  {/* Generator: Adobe Illustrator 30.0.0, SVG Export Plug-In . SVG Version: 2.1.1 Build 123)  */}
   <defs>
     <style>{`
       .st0 {

@@ -8,13 +8,10 @@
   font-weight: 400;
   border-radius: 30px 30px 30px 0px;
   font-size: 17px;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); /* Smooth easing */
-  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);   cursor: pointer;
   position: relative;
-  overflow: hidden; /* Keeps the animations inside the pill */
-}
+  overflow: hidden; }
 
-/* Variants */
 .main-btn.primary {
   background-color: #0054FF;
   color: #fff;
@@ -22,7 +19,6 @@
   border: 1px solid transparent;
 }
 
-/* Sizes */
 .main-btn.sm {
   padding: 8px 16px;
   font-size: 15px;
@@ -44,52 +40,40 @@
   font-size: 21px;
 }
 .main-btn:hover {
-  transform: translateY(-2px); /* Subtle lift */
-}
+  transform: translateY(-2px); }
 .main-btn .arrow-icon {
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .main-btn:hover .arrow-icon {
-  transform: translate(3px, -3px); /* Moves Diagonally */
-}
+  transform: translate(3px, -3px); }
 
-/* 3. Letters Fade Up (Rolling Text Effect) */
 .main-btn .label {
   position: relative;
   display: block;
   overflow: hidden;
-  height: 1.2em; /* Height of one line of text */
-  line-height: 1.2em;
+  height: 1.2em;   line-height: 1.2em;
 }
 
-/* The original text */
 .main-btn .label span {
   display: block;
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* The duplicate text (hidden below initially) */
 .main-btn .label::after {
-  content: attr(data-text); /* Grabs text from React prop */
-  display: block;
+  content: attr(data-text);   display: block;
   position: absolute;
-  top: 100%; /* Sits below the visible area */
-  left: 0;
+  top: 100%;   left: 0;
   width: 100%;
   height: 100%;
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  color: #fff; /* Ensure text color matches */
-}
+  color: #fff; }
 
-/* Hover state for text */
 .main-btn:hover .label span {
-  transform: translateY(-150%); /* Original text shoots up */
-}
+  transform: translateY(-150%); }
 
 .main-btn:hover .label::after {
-  transform: translateY(-100%); /* New text slides up into view */
-}
+  transform: translateY(-100%); }
 
 .client-list-section {
   position: relative;
@@ -185,8 +169,6 @@
   }
 }
 
-
-/* --- EXISTING LOGO SLIDER CSS BELOW (Unchanged) --- */
 .logo-carousel {
   position: relative;
   width: 100%;
@@ -259,8 +241,6 @@
   background: linear-gradient(to left, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
 }
 
-/* --- Portfolio Vertical Slider (Styles.css) --- */
-
 .portfolio-vertical-wrapper {
   width: 100%;
   height: 100vh;
@@ -269,8 +249,7 @@
   overflow: hidden;
   position: relative;
   gap: 20px;
-  /* REMOVED: mask-image (No Overlays) */
-}
+  }
 
 .portfolio-col {
   flex: 1;
@@ -321,63 +300,44 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    /* Keep the default grey border, but we will make it transparent on hover */
-    border: 1px solid rgb(100, 100, 100); 
+        border: 1px solid rgb(100, 100, 100); 
     color: white;
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: black; /* Default background */
-    font-size: 16px;
+    background-color: black;     font-size: 16px;
     
-    /* essential for positioning pseudo-elements */
-    position: relative; 
-    overflow: hidden; /* Clips the spinning square to a circle */
-    z-index: 1; /* Ensures text stays on top */
-    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+        position: relative; 
+    overflow: hidden;     z-index: 1;     transition: box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-/* --- 1. The Spinning Gradient (The "Running" Border) --- */
 .sticky-button-item::before {
     content: "";
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 200%; /* Large enough to cover corners while spinning */
-    height: 200%;
-    /* Creates a tail effect: Transparent -> Primary Color */
-    background: conic-gradient(transparent, transparent, transparent, var(--primary));
+    width: 200%;     height: 200%;
+        background: conic-gradient(transparent, transparent, transparent, var(--primary));
     transform: translate(-50%, -50%);
-    z-index: -2; /* Sits at the very bottom */
-    opacity: 0; /* Hidden by default */
-    transition: opacity 0.3s ease;
+    z-index: -2;     opacity: 0;     transition: opacity 0.3s ease;
 }
 
-/* --- 2. The Inner Mask (Keeps the center black) --- */
 .sticky-button-item::after {
     content: "";
     position: absolute;
-    inset: 2px; /* This defines the thickness of the running border (2px) */
-    background-color: black; 
+    inset: 2px;     background-color: black; 
     border-radius: 50%;
-    z-index: -1; /* Sits between text and gradient */
-}
+    z-index: -1; }
 
-/* --- HOVER EFFECTS --- */
 .sticky-button-item:hover {
-    /* 1. Slight Primary Glow */
-    box-shadow: 0 0 15px rgba(0, 84, 255, 0.5); 
+        box-shadow: 0 0 15px rgba(0, 84, 255, 0.5); 
     
-    /* 2. Hide the static grey border so the running gradient shows */
-    border-color: transparent; 
+        border-color: transparent; 
 }
 
 .sticky-button-item:hover::before {
-    opacity: 1; /* Show gradient */
-    animation: spinBorder 1.5s linear infinite; /* Start spinning */
-}
+    opacity: 1;     animation: spinBorder 1.5s linear infinite; }
 
-/* --- Animation Definition --- */
 @keyframes spinBorder {
     0% {
         transform: translate(-50%, -50%) rotate(0deg);

@@ -13,7 +13,6 @@ const Toolssection = () => {
   const containerRef = useRef(null);
   const contentRef = useRef(null);
 
-  // Helper: Split text into spans for animation
   const splitWords = (text: string) => {
     return text.split(" ").map((word, index) => (
       <span key={index} className="word-wrapper inline-block overflow-hidden align-top">
@@ -26,16 +25,14 @@ const Toolssection = () => {
     const tl = gsap.timeline({
         scrollTrigger: {
             trigger: contentRef.current,
-            start: "top 75%", // Triggers when content hits 75% of viewport
+            start: "top 75%",
             toggleActions: "play none none reverse",
         }
     });
 
-    // A. Animate "Tools We Use" label
     tl.from(".tools-header-left h4", {
         y: 20, opacity: 0, duration: 0.6, ease: "power2.out"
     })
-    // B. Animate Main Heading Words
     .from(".tools-header-left .word-span", {
         y: 50,
         opacity: 0,
@@ -44,11 +41,9 @@ const Toolssection = () => {
         stagger: 0.05,
         ease: "power3.out"
     }, "-=0.4")
-    // C. Animate Paragraph
     .from(".tools-header-left p", {
         y: 30, opacity: 0, duration: 0.8, ease: "power3.out"
     }, "-=0.6")
-    // D. Animate Right Cards & Slider
     .from(".tools-header-right, .tools-sliders", {
         y: 50,
         opacity: 0,
@@ -66,11 +61,9 @@ const Toolssection = () => {
                 <div className="tools-header-left">
                     <h4 className="text-gray-400 md:text-inherit">Tools We Use</h4>
                     
-                    {/* Updated Heading with splitWords */}
                     <h2 className="text-white md:text-inherit">
                         {splitWords("Empowering")}
                         <span className="tools-header-highlight inline-block">
-                             {/* Ensure highlight text is split but keeps its wrapper class */}
                              {splitWords(" Digital Growth")}
                         </span>
                         {splitWords(" for Businesses")}

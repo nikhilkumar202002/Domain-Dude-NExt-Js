@@ -14,27 +14,23 @@ const AboutBanner = () => {
       const width = window.innerWidth;
       const height = window.innerHeight;
 
-      // --- 1. AMBIENT BUBBLE ANIMATION (Marrow Style: Soft & Fluid) ---
-      // We start them at random positions and move them continuously
       const animateBubble = (selector: string) => {
         gsap.to(selector, {
           x: gsap.utils.random(-100, width + 100),
           y: gsap.utils.random(-100, height + 100),
           scale: gsap.utils.random(0.8, 1.4),
-          duration: gsap.utils.random(15, 25), // Slower, more elegant
+          duration: gsap.utils.random(15, 25),
           ease: "sine.inOut",
           onComplete: () => animateBubble(selector),
         });
       };
 
-      // Set initial random positions
       gsap.set(".bubble1, .bubble2, .bubble3", {
         x: () => gsap.utils.random(0, width),
         y: () => gsap.utils.random(0, height),
-        opacity: 0, // Start hidden for fade-in
+        opacity: 0,
       });
 
-      // Fade bubbles in slowly
       gsap.to(".bubble1, .bubble2, .bubble3", {
         opacity: 0.6,
         duration: 2,
@@ -45,24 +41,22 @@ const AboutBanner = () => {
       animateBubble(".bubble2");
       animateBubble(".bubble3");
 
-      // --- 2. TEXT REVEAL ANIMATION (The "Marrow" Text Effect) ---
-      // Animate the words sliding up from "invisible" lines
       const tl = gsap.timeline({ delay: 0.5 });
 
       tl.from(".word-span", {
-        y: 100, // Slide up from bottom
+        y: 100,
         opacity: 0,
-        rotation: 3, // Slight rotation for style
+        rotation: 3,
         duration: 1.2,
         ease: "power4.out",
-        stagger: 0.05, // Stagger each word
+        stagger: 0.05,
       })
       .from(".about-banner-header p", {
         y: 30,
         opacity: 0,
         duration: 1,
         ease: "power3.out",
-      }, "-=0.8") // Overlap slightly
+      }, "-=0.8")
       .from(".about-banner-cta", {
         y: 20,
         opacity: 0,
@@ -75,7 +69,6 @@ const AboutBanner = () => {
     return () => ctx.revert();
   }, []);
 
-  // Helper to split text into spans for animation
   const splitText = (text: string) => {
     return text.split(" ").map((word, index) => (
       <span key={index} className="word-wrapper">
@@ -88,7 +81,6 @@ const AboutBanner = () => {
     <section className="about-banner" ref={bannerRef}>
       <div className="noise"></div>
       
-      {/* Background Bubbles */}
       <div className="bubble1"></div>
       <div className="bubble2"></div>
       <div className="bubble3"></div>

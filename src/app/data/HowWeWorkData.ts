@@ -2,7 +2,6 @@ export const workProcessData = [
   {
     id: 1,
     step: "Step 1",
-    // Break added after "Embedded creative"
     title: "Embedded creative<br/>partners", 
     accordionTitle: "Embedded digital growth team for ambitious brands",
     description:
@@ -11,7 +10,6 @@ export const workProcessData = [
   {
     id: 2,
     step: "Step 2",
-    // Break added after "Project-based"
     title: "Project-based<br/>sprints",
     accordionTitle: "Fast-impact projects for your next big digital launch",
     description:
@@ -20,7 +18,6 @@ export const workProcessData = [
   {
     id: 3,
     step: "Step 3",
-    // Break added after "Growth accelerator"
     title: "Growth accelerator<br/>model",
     accordionTitle: "Growth sprints for scalable, predictable performance",
     description:

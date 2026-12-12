@@ -5,7 +5,6 @@ import React, { useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-// 1. Updated Import: Fetch UI/UX Data instead of Web Dev
 import { uiUxAccordionData } from '../../../data/AllServiceData' 
 import Styles from '../Styles/ServiceDetail.module.css' 
 
@@ -28,7 +27,6 @@ const DesignContent = () => {
   };
 
   useGSAP(() => {
-    // 1. H2 Title Reveal
     const h2Words = headerRef.current?.querySelectorAll('.h2-word-span');
     if (h2Words && h2Words.length > 0) {
       gsap.to(h2Words, {
@@ -44,7 +42,6 @@ const DesignContent = () => {
       });
     }
 
-    // 2. Paragraph Text Fill Flow
     const pWords = textRef.current?.querySelectorAll(".word-span");
     if (pWords && pWords.length > 0) {
       gsap.fromTo(
@@ -64,7 +61,6 @@ const DesignContent = () => {
       );
     }
 
-    // 3. Accordion Items Staggered Reveal
     const items = accordionRef.current?.children;
     if (items && items.length > 0) {
         gsap.fromTo(items, 
@@ -110,7 +106,6 @@ const DesignContent = () => {
                  </div>
 
                  <div className={Styles.accordion} ref={accordionRef}>
-                    {/* 2. Map over the UI/UX Data */}
                     {uiUxAccordionData.map((item) => (
                         <div className={Styles.accordionItem} key={item.id}>
                             <div className={Styles.colFirst}>

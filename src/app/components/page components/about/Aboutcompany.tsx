@@ -4,11 +4,9 @@ import React, { useState, useEffect, useRef, useLayoutEffect } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-// Register the GSAP plugin
 gsap.registerPlugin(ScrollTrigger);
 
 const Aboutcompany = () => {
-  // --- Video Logic ---
   const videoRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
   const videoSource = "/videos/domaindude-video.mp4";
@@ -33,13 +31,11 @@ const Aboutcompany = () => {
     };
   }, []);
 
-  // --- Text Animation Logic ---
   const textRef = useRef<HTMLParagraphElement>(null);
   const containerRef = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      // Select all the word spans we created
       const words = textRef.current?.querySelectorAll(".word-span");
 
       if (words) {
@@ -71,7 +67,6 @@ const Aboutcompany = () => {
     <section className="about-company" ref={containerRef}>
       <div className="about-company-container container">
         <div className="about-company-flex grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20 items-center">
-          {/* Video Container */}
           <div className="about-company-video" ref={videoRef}>
             {isVisible ? (
               <video
@@ -90,12 +85,10 @@ const Aboutcompany = () => {
             )}
           </div>
 
-          {/* Text Content */}
           <div className="about-company-content">
             <h4>Who We are</h4>
             <h2>Bold digital <span className="about-company-content-hightlight">storytellers</span> for growing brands</h2>
             
-            {/* FIX: Use React.Fragment to place the space OUTSIDE the span */}
             <p ref={textRef}>
               {paragraphText.split(" ").map((word, index) => (
                 <React.Fragment key={index}>

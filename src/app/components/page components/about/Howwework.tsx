@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger"; // Import ScrollTrigger
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { GoArrowDown } from "react-icons/go";
 import MainButton from "../../common/MainButton";
 import { workProcessData } from "../../../data/HowWeWorkData";
@@ -10,25 +10,21 @@ import Abstract from "../../../../assets/Images/Abstract-card-two.svg"
 import Image from "next/image";
 import "./About.css";
 
-// Register ScrollTrigger
 gsap.registerPlugin(ScrollTrigger);
 
 const Howwework = () => {
   const sectionRef = useRef<HTMLDivElement | null>(null);
 
-  // 1. Add the Animation Logic
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      // Create a timeline that triggers when the section enters the viewport
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top 80%", // Starts when top of section hits 80% of viewport
+          start: "top 80%",
           toggleActions: "play none none reverse",
         },
       });
 
-      // Animate Header (H2 and P)
       tl.from(".second-header > *", {
         y: 40,
         opacity: 0,
@@ -37,16 +33,14 @@ const Howwework = () => {
         stagger: 0.15,
       });
 
-      // Animate Cards (Staggered)
       tl.from(".second-cards", {
-        y: 60, // Slightly more distance for cards
+        y: 60,
         opacity: 0,
         duration: 1.2,
         ease: "power3.out",
-        stagger: 0.2, // Cards appear one after another
-      }, "-=0.8"); // Start overlapping with header animation
+        stagger: 0.2,
+      }, "-=0.8");
 
-      // Animate CTA Button
       tl.from(".second-section-cta", {
         y: 20,
         opacity: 0,
@@ -69,7 +63,6 @@ const Howwework = () => {
   };
 
   return (
-    // 2. Attach ref to the section
       <section id="our-process" className="second-section" ref={sectionRef}>
       <div className="second-container container">
         <div className="second-inner">

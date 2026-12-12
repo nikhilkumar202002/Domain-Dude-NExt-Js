@@ -14,7 +14,6 @@ const ServiceBanner = () => {
       const width = window.innerWidth;
       const height = window.innerHeight;
 
-      // --- 1. AMBIENT BUBBLE ANIMATION ---
       const animateBubble = (selector: string) => {
         gsap.to(selector, {
           x: gsap.utils.random(-100, width + 100),
@@ -26,14 +25,12 @@ const ServiceBanner = () => {
         });
       };
 
-      // Set initial random positions
       gsap.set(".bubble1, .bubble2, .bubble3", {
         x: () => gsap.utils.random(0, width),
         y: () => gsap.utils.random(0, height),
         opacity: 0, 
       });
 
-      // Fade bubbles in
       gsap.to(".bubble1, .bubble2, .bubble3", {
         opacity: 0.6,
         duration: 2,
@@ -44,7 +41,6 @@ const ServiceBanner = () => {
       animateBubble(".bubble2");
       animateBubble(".bubble3");
 
-      // --- 2. TEXT REVEAL ANIMATION ---
       const tl = gsap.timeline({ delay: 0.5 });
 
       tl.from(".word-span", {
@@ -55,13 +51,13 @@ const ServiceBanner = () => {
         ease: "power4.out",
         stagger: 0.05,
       })
-      .from(".service-banner-header p", { // Updated selector
+      .from(".service-banner-header p", {
         y: 30,
         opacity: 0,
         duration: 1,
         ease: "power3.out",
       }, "-=0.8")
-      .from(".service-banner-cta", { // Updated selector
+      .from(".service-banner-cta", {
         y: 20,
         opacity: 0,
         duration: 1,
@@ -85,7 +81,6 @@ const ServiceBanner = () => {
     <section className="service-banner" ref={bannerRef}>
       <div className="noise"></div>
       
-      {/* Background Bubbles */}
       <div className="bubble1"></div>
       <div className="bubble2"></div>
       <div className="bubble3"></div>

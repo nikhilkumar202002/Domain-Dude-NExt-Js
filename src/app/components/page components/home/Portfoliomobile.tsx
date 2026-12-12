@@ -18,7 +18,7 @@ const Portfoliomobile = () => {
                                     alt={item.title} 
                                     src={item.image} 
                                     className="w-full h-auto" 
-                                    placeholder="blur" // Optional: nice loading effect
+                                    placeholder="blur"
                                   />
                                   <div className="portfolio-card-keys">
                                     {item.tags.map((tag, i) => (

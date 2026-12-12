@@ -4,20 +4,11 @@ import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import "./Processsection.css";
 
-/* -------------------------------------------------------
-   "How it works" — pinned process dial.
-   While the section scrolls past, the stage sticks: the number dial on
-   the left turns, the steps rise through the middle (sharp at the centre,
-   blurred away from it) and on the right a field of dots reforms from one
-   step's icon into the next. The cursor pushes the dots away.
-   Without JS (or with reduced motion) the steps are a plain list.
-------------------------------------------------------- */
-
 type Step = {
   title: string;
   text: string;
   pills: string[];
-  icon: string; // 24×24 SVG path data, sampled into dots
+  icon: string;
   link?: { href: string; label: string };
 };
 
@@ -26,21 +17,18 @@ const steps: Step[] = [
     title: "Let's talk",
     text: "We get to know you over a quick chat: your business, the customers you want to reach and what success looks like for you.",
     pills: ["Consultation", "Goals", "Audience"],
-    // two speech bubbles
     icon: "M3.5 4.5h11v7.5h-5.5l-3 2.5v-2.5h-2.5z M17.5 8.5h3v7.5h-1.5v2.5l-3-2.5h-5v-1.5",
   },
   {
     title: "Research & plan",
     text: "We dig into your market and competitors, then turn it into a roadmap with clear milestones and a transparent quote.",
     pills: ["Market research", "Roadmap", "Quote"],
-    // magnifying glass
     icon: "M10.5 3.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13z M15.5 15.5L20.5 20.5 M7.5 10.5h6",
   },
   {
     title: "Craft the look",
     text: "Moodboards, brand direction and pixel-perfect screens, shaped together with you until every detail feels right.",
     pills: ["Moodboards", "Branding", "UI / UX"],
-    // pen
     icon: "M4 20l1.5-5L15.5 5l3.5 3.5-10 10z M13.5 7l3.5 3.5 M4 20l5-1.5",
     link: { href: "/our-services", label: "Explore our design work" },
   },
@@ -48,7 +36,6 @@ const steps: Step[] = [
     title: "Build & test",
     text: "Our developers bring the designs to life as a fast, responsive, search-friendly site, checked page by page on every screen size.",
     pills: ["Development", "SEO setup", "QA"],
-    // browser window with a check
     icon: "M3.5 5H20.5V19H3.5Z M3.5 9h17 M9 14l2 2 4-4",
     link: { href: "/our-services", label: "See how we build" },
   },
@@ -56,7 +43,6 @@ const steps: Step[] = [
     title: "Go live & grow",
     text: "We launch, walk you through everything and keep improving with support, analytics and marketing that bring in results.",
     pills: ["Launch", "Analytics", "Marketing"],
-    // rising chart
     icon: "M4 20h16 M6.5 20v-4 M11 20v-7 M15.5 20v-10 M5 11l5-4 3.5 2.5L19 4 M16 4h3v3",
   },
 ];
@@ -71,7 +57,7 @@ const Processsection = () => {
     const section = sectionRef.current;
     if (!section) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return; // stays a plain list
+    if (reduced) return;
 
     const stage = section.querySelector<HTMLElement>(".pdl-stage")!;
     const stepEls = Array.from(section.querySelectorAll<HTMLElement>(".pdl-step"));
@@ -85,8 +71,8 @@ const Processsection = () => {
 
     section.classList.add("is-dial");
 
-    const SPREAD = 62; // svh between neighbouring steps
-    const MAX_BLUR = 12; // px of blur one step away from the centre
+    const SPREAD = 62;
+    const MAX_BLUR = 12;
 
     let stepAngle = 28;
     let dialDir = 1;
@@ -97,7 +83,6 @@ const Processsection = () => {
       dialDir = parseFloat(cs.getPropertyValue("--dial-dir")) || 1;
     };
 
-    /* ---------- Particles ---------- */
     const GAP = 4;
     const DOT = 2;
     const ctx = canvas?.getContext("2d") ?? null;
@@ -114,9 +99,6 @@ const Processsection = () => {
     let dotColor = "#0054ff";
     const pointer = { x: -9999, y: -9999 };
 
-    // Stroke one 24×24 icon and return every GAP-grid point on the stroke,
-    // shuffled so each dot's partner in the next icon is somewhere else
-    // entirely (the change reads as a swirl, not a slide).
     const sample = (d: string, size: number) => {
       const off = document.createElement("canvas");
       off.width = off.height = size;
@@ -192,17 +174,16 @@ const Processsection = () => {
       const i0 = clamp(Math.floor(f), 0, LAST);
       const i1 = Math.min(i0 + 1, LAST);
       const raw = clamp(f - i0, 0, 1);
-      const t = raw * raw * (3 - 2 * raw); // smoothstep
+      const t = raw * raw * (3 - 2 * raw);
       const a = sets[i0];
       const b = sets[i1];
-      const spread = Math.sin(Math.PI * t) * fieldSize * 0.32; // half-way burst
+      const spread = Math.sin(Math.PI * t) * fieldSize * 0.32;
       ctx.clearRect(0, 0, W, H);
       ctx.fillStyle = dotColor;
       ctx.beginPath();
       for (let i = 0; i < COUNT; i++) {
         const hx = a[i * 2] + (b[i * 2] - a[i * 2]) * t + burst[i * 2] * spread;
         const hy = a[i * 2 + 1] + (b[i * 2 + 1] - a[i * 2 + 1]) * t + burst[i * 2 + 1] * spread;
-        // the scroll alone places a dot; only the cursor offset has physics
         const dx = hx + px[i] - pointer.x;
         const dy = hy + py[i] - pointer.y;
         const d2 = dx * dx + dy * dy;
@@ -234,7 +215,6 @@ const Processsection = () => {
     stage.addEventListener("pointermove", onPointerMove);
     stage.addEventListener("pointerleave", onPointerLeave);
 
-    /* ---------- Scroll → steps, dial and dots ---------- */
     const progress = () => {
       const r = section.getBoundingClientRect();
       const total = r.height - window.innerHeight;
@@ -302,7 +282,6 @@ const Processsection = () => {
     });
     visIO.observe(section);
 
-    // sampling the icons is ~20ms of work: do it about a screen early
     const nearIO = new IntersectionObserver(
       (entries) => {
         if (!entries[0].isIntersecting) return;
@@ -327,7 +306,6 @@ const Processsection = () => {
     };
     window.addEventListener("resize", onResize);
 
-    // keyboard: focusing a link in a step scrolls to where that step sits
     const focusHandlers = stepEls.map((s, i) => {
       const h = () => {
         requestAnimationFrame(() => {
