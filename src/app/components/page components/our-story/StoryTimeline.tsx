@@ -1,11 +1,13 @@
 "use client";
 
 import React, { useRef } from "react";
-import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { GoArrowUpRight, GoArrowRight } from "react-icons/go";
+import { GoArrowRight } from "react-icons/go";
+import Image from "next/image";
+import MainButton from "../../common/MainButton";
+import LogoWhite from "../../../../assets/Domine Dude white.svg";
 import { storyChapters, storyIntro } from "../../../data/OurStoryData";
 import "./OurStory.css";
 
@@ -273,7 +275,6 @@ const StoryTimeline = () => {
                 <article className="dds-card" aria-labelledby={`dds-ch-${c.id}`}>
                   <div className="dds-card-top" data-st>
                     <span className="dds-card-num">Chapter {pad(i + 1)}</span>
-                    <span className="dds-card-tag">{c.tag}</span>
                   </div>
 
                   <h3 className="dds-card-title" id={`dds-ch-${c.id}`} data-st>
@@ -293,8 +294,10 @@ const StoryTimeline = () => {
                         <span className="dds-shift-arrow">
                           <GoArrowRight />
                         </span>
-                        <span className="dds-shift-to">
-                          {c.shift.count ? (
+                        <span className={`dds-shift-to${c.shift.logo ? " is-logo" : ""}`}>
+                          {c.shift.logo ? (
+                            <Image src={LogoWhite} alt="" className="dds-shift-logo" />
+                          ) : c.shift.count ? (
                             <span
                               data-count-from={c.shift.count.from}
                               data-count-to={c.shift.count.to}
@@ -372,15 +375,7 @@ const StoryTimeline = () => {
             Domain Dude <span className="dds-soft">· Your Digital Growth Partner.</span>
           </p>
           <div data-st>
-            <Link href="/contact-us" className="dds-btn">
-              <span className="dds-btn-label">
-                <span>Start your project</span>
-                <span aria-hidden="true">Start your project</span>
-              </span>
-              <span className="dds-btn-arrow" aria-hidden="true">
-                <GoArrowUpRight />
-              </span>
-            </Link>
+            <MainButton label="Start your project" href="/contact-us" />
           </div>
         </div>
       </div>

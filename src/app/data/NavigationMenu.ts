@@ -33,6 +33,7 @@ export interface MegaMenuColumn {
 export const navItems: NavItem[] = [
   { id: "home", name: "Home", href: "/" },
   { id: "about", name: "About", href: "/about" },
+  { id: "our-story", name: "Our Story", href: "/our-story" },
   { id: "services", name: "Services", href: "/our-services", hasDropdown: true },
   { id: "works", name: "Works", href: "/works" },
   { id: "industry", name: "Industry", href: "/industry" },

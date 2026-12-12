@@ -14,7 +14,14 @@ export interface StoryChapter {
   /** Optional emphasised closing line */
   highlight?: string;
   /** Optional "from → to" transition (rename, team growth…) */
-  shift?: { from: string; to: string; caption: string; count?: { from: number; to: number } };
+  shift?: {
+    from: string;
+    to: string;
+    caption: string;
+    count?: { from: number; to: number };
+    /** Show the Domain Dude logo instead of the `to` text */
+    logo?: boolean;
+  };
   services?: StoryService[];
   quote?: string;
   vision?: string[];
@@ -62,7 +69,7 @@ export const storyChapters: StoryChapter[] = [
       "After years of gaining industry experience, strengthening our technical expertise and understanding the evolving needs of businesses, we decided to bring our original entrepreneurial dream back to life.",
       "This was more than just a change of name. It represented a renewed vision, a stronger business approach and a commitment to delivering meaningful digital solutions.",
     ],
-    shift: { from: "CrustnCore", to: "Domain Dude", caption: "Reimagined and rebranded in 2022" },
+    shift: { from: "CrustnCore", to: "Domain Dude", caption: "Reimagined and rebranded in 2022", logo: true },
   },
   {
     id: "growth",
