@@ -269,6 +269,32 @@
   grid-area: 1 / 1;
   padding-bottom: 0.06em;
 }
+.dds-ch-label > .dds-ch-icon {
+  grid-area: 2 / 1;
+  justify-self: end;
+  width: clamp(150px, 12vw, 210px);
+  aspect-ratio: 1;
+  margin-top: clamp(20px, 2vw, 32px);
+  padding: 0;
+}
+.dds-ch.is-flip .dds-ch-label > .dds-ch-icon {
+  justify-self: start;
+}
+
+.dds-flow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.dds-flow-canvas {
+  position: sticky;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100vh;
+}
+
 .dds-ch-outline {
   color: transparent;
   -webkit-text-stroke: 1px rgba(255, 255, 255, 0.22);
@@ -648,6 +674,10 @@
     font-size: clamp(2.6rem, 1.6rem + 5vw, 4.5rem);
   }
   .dds-ch-ghost {
+    display: none;
+  }
+  .dds-flow,
+  .dds-ch-label > .dds-ch-icon {
     display: none;
   }
   .dds-node {

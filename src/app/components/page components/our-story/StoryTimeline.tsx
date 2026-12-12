@@ -7,11 +7,14 @@ import { useGSAP } from "@gsap/react";
 import { GoArrowRight } from "react-icons/go";
 import Image from "next/image";
 import MainButton from "../../common/MainButton";
+import ChapterParticles from "./ChapterParticles";
 import LogoWhite from "../../../../assets/Domine Dude white.svg";
 import { storyChapters, storyIntro } from "../../../data/OurStoryData";
 import "./OurStory.css";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const chapterIcons = storyChapters.map((c) => c.icon);
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -36,7 +39,10 @@ const StoryTimeline = () => {
           desktop: "(min-width: 1024px)",
         },
         (ctx) => {
-          const { motion, desktop } = ctx.conditions as { motion: boolean; desktop: boolean };
+          const { motion, desktop } = ctx.conditions as {
+            motion: boolean;
+            desktop: boolean;
+          };
           if (!motion) return;
 
           section.classList.add("is-motion");
@@ -63,8 +69,18 @@ const StoryTimeline = () => {
                 scrub: 0.6,
               },
             })
-            .fromTo(".dds-rail-fill", { scaleY: 0 }, { scaleY: 1, ease: "none" }, 0)
-            .fromTo(".dds-rail-head", { top: "0%" }, { top: "100%", ease: "none" }, 0);
+            .fromTo(
+              ".dds-rail-fill",
+              { scaleY: 0 },
+              { scaleY: 1, ease: "none" },
+              0,
+            )
+            .fromTo(
+              ".dds-rail-head",
+              { top: "0%" },
+              { top: "100%", ease: "none" },
+              0,
+            );
 
           gsap.utils.toArray<HTMLElement>(".dds-ch").forEach((ch) => {
             const card = ch.querySelector<HTMLElement>(".dds-card")!;
@@ -96,8 +112,13 @@ const StoryTimeline = () => {
                 {
                   clipPath: "inset(0% 0% 0% 0%)",
                   ease: "none",
-                  scrollTrigger: { trigger: ch, start: "top 70%", end: "top 30%", scrub: true },
-                }
+                  scrollTrigger: {
+                    trigger: ch,
+                    start: "top 70%",
+                    end: "top 30%",
+                    scrub: true,
+                  },
+                },
               );
             }
 
@@ -114,41 +135,70 @@ const StoryTimeline = () => {
               ease: "power4.out",
             }).from(
               card.querySelectorAll("[data-st]"),
-              { y: 26, opacity: 0, duration: 0.9, stagger: 0.07, ease: "power3.out" },
-              "-=0.85"
+              {
+                y: 26,
+                opacity: 0,
+                duration: 0.9,
+                stagger: 0.07,
+                ease: "power3.out",
+              },
+              "-=0.85",
             );
 
             const items = card.querySelectorAll(".dds-svc, .dds-vision li");
             if (items.length) {
               tl.from(
                 items,
-                { y: 30, opacity: 0, scale: 0.96, duration: 0.7, stagger: 0.06, ease: "power3.out" },
-                "-=0.6"
+                {
+                  y: 30,
+                  opacity: 0,
+                  scale: 0.96,
+                  duration: 0.7,
+                  stagger: 0.06,
+                  ease: "power3.out",
+                },
+                "-=0.6",
               );
             }
 
             const shift = card.querySelector<HTMLElement>(".dds-shift");
             if (shift) {
-              const counter = shift.querySelector<HTMLElement>("[data-count-to]");
+              const counter =
+                shift.querySelector<HTMLElement>("[data-count-to]");
               const sTl = gsap.timeline({
                 scrollTrigger: { trigger: shift, start: "top 85%", once: true },
               });
               sTl
-                .from(shift.querySelector(".dds-shift-from"), { x: -20, opacity: 0, duration: 0.6 })
+                .from(shift.querySelector(".dds-shift-from"), {
+                  x: -20,
+                  opacity: 0,
+                  duration: 0.6,
+                })
                 .from(
                   shift.querySelector(".dds-shift-arrow"),
-                  { scaleX: 0, transformOrigin: "0% 50%", duration: 0.7, ease: "power2.inOut" },
-                  "-=0.1"
+                  {
+                    scaleX: 0,
+                    transformOrigin: "0% 50%",
+                    duration: 0.7,
+                    ease: "power2.inOut",
+                  },
+                  "-=0.1",
                 )
                 .from(
                   shift.querySelector(".dds-shift-to"),
-                  { x: 20, opacity: 0, filter: "blur(8px)", duration: 0.8, ease: "power3.out" },
-                  "-=0.2"
+                  {
+                    x: 20,
+                    opacity: 0,
+                    filter: "blur(8px)",
+                    duration: 0.8,
+                    ease: "power3.out",
+                  },
+                  "-=0.2",
                 )
                 .to(
                   shift.querySelector(".dds-shift-from"),
                   { opacity: 0.35, duration: 0.6 },
-                  "<"
+                  "<",
                 );
               if (counter) {
                 const from = Number(counter.dataset.countFrom ?? 0);
@@ -166,7 +216,7 @@ const StoryTimeline = () => {
                       counter.textContent = String(obj.v);
                     },
                   },
-                  "<"
+                  "<",
                 );
               }
             }
@@ -179,7 +229,11 @@ const StoryTimeline = () => {
                 duration: 0.8,
                 stagger: 0.05,
                 ease: "power3.out",
-                scrollTrigger: { trigger: card.querySelector(".dds-quote"), start: "top 85%", once: true },
+                scrollTrigger: {
+                  trigger: card.querySelector(".dds-quote"),
+                  start: "top 85%",
+                  once: true,
+                },
               });
             }
 
@@ -191,35 +245,69 @@ const StoryTimeline = () => {
                 {
                   yPercent: -40,
                   ease: "none",
-                  scrollTrigger: { trigger: ch, start: "top bottom", end: "bottom top", scrub: true },
-                }
+                  scrollTrigger: {
+                    trigger: ch,
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: true,
+                  },
+                },
               );
             }
           });
 
           const endTl = gsap.timeline({
-            scrollTrigger: { trigger: ".dds-end", start: "top 75%", once: true },
+            scrollTrigger: {
+              trigger: ".dds-end",
+              start: "top 75%",
+              once: true,
+            },
           });
           endTl
-            .from(".dds-end-node", { scale: 0, duration: 0.8, ease: "back.out(2)" })
+            .from(".dds-end-node", {
+              scale: 0,
+              duration: 0.8,
+              ease: "back.out(2)",
+            })
             .from(
               ".dds-end-word > span",
-              { yPercent: 115, rotate: 3, duration: 1.1, stagger: 0.05, ease: "power4.out" },
-              "-=0.4"
+              {
+                yPercent: 115,
+                rotate: 3,
+                duration: 1.1,
+                stagger: 0.05,
+                ease: "power4.out",
+              },
+              "-=0.4",
             )
-            .from(".dds-end [data-st]", { y: 24, opacity: 0, duration: 0.9, stagger: 0.1, ease: "power3.out" }, "-=0.7");
+            .from(
+              ".dds-end [data-st]",
+              {
+                y: 24,
+                opacity: 0,
+                duration: 0.9,
+                stagger: 0.1,
+                ease: "power3.out",
+              },
+              "-=0.7",
+            );
 
           return () => section.classList.remove("is-motion");
-        }
+        },
       );
 
       document.fonts?.ready.then(() => ScrollTrigger.refresh());
     },
-    { scope: sectionRef }
+    { scope: sectionRef },
   );
 
   return (
-    <section className="dds dds-tl" id="dds-journey" ref={sectionRef} aria-labelledby="dds-tl-title">
+    <section
+      className="dds dds-tl"
+      id="dds-journey"
+      ref={sectionRef}
+      aria-labelledby="dds-tl-title"
+    >
       <div className="dds-grain" aria-hidden="true" />
 
       <div className="container dds-shell">
@@ -228,10 +316,14 @@ const StoryTimeline = () => {
           <h2 className="sr-only" id="dds-tl-title">
             The Domain Dude journey
           </h2>
-          <p className="dds-statement">{words(storyIntro.statement, "dds-w")}</p>
+          <p className="dds-statement">
+            {words(storyIntro.statement, "dds-w")}
+          </p>
         </header>
 
         <div className="dds-track">
+          <ChapterParticles icons={chapterIcons} />
+
           <div className="dds-rail" aria-hidden="true">
             <span className="dds-rail-fill" />
             <span className="dds-rail-head" />
@@ -245,6 +337,7 @@ const StoryTimeline = () => {
                   <span className="dds-ch-label">
                     <span className="dds-ch-outline">{c.marker}</span>
                     <span className="dds-ch-fill">{c.marker}</span>
+                    <span className="dds-ch-icon" />
                   </span>
                 </div>
 
@@ -252,7 +345,10 @@ const StoryTimeline = () => {
                   <span />
                 </span>
 
-                <article className="dds-card" aria-labelledby={`dds-ch-${c.id}`}>
+                <article
+                  className="dds-card"
+                  aria-labelledby={`dds-ch-${c.id}`}
+                >
                   <div className="dds-card-top" data-st>
                     <span className="dds-card-num">Chapter {pad(i + 1)}</span>
                   </div>
@@ -274,9 +370,15 @@ const StoryTimeline = () => {
                         <span className="dds-shift-arrow">
                           <GoArrowRight />
                         </span>
-                        <span className={`dds-shift-to${c.shift.logo ? " is-logo" : ""}`}>
+                        <span
+                          className={`dds-shift-to${c.shift.logo ? " is-logo" : ""}`}
+                        >
                           {c.shift.logo ? (
-                            <Image src={LogoWhite} alt="" className="dds-shift-logo" />
+                            <Image
+                              src={LogoWhite}
+                              alt=""
+                              className="dds-shift-logo"
+                            />
                           ) : c.shift.count ? (
                             <span
                               data-count-from={c.shift.count.from}
@@ -289,7 +391,9 @@ const StoryTimeline = () => {
                           )}
                         </span>
                       </div>
-                      <span className="dds-shift-caption">{c.shift.caption}</span>
+                      <span className="dds-shift-caption">
+                        {c.shift.caption}
+                      </span>
                     </div>
                   )}
 
@@ -345,14 +449,17 @@ const StoryTimeline = () => {
         <div className="dds-end">
           <span className="dds-end-node" aria-hidden="true" />
           <h2 className="dds-end-title">
-            {"Let's build something meaningful together.".split(" ").map((w, i) => (
-              <span className="dds-end-word" key={i}>
-                <span>{w}</span>
-              </span>
-            ))}
+            {"Let's build something meaningful together."
+              .split(" ")
+              .map((w, i) => (
+                <span className="dds-end-word" key={i}>
+                  <span>{w}</span>
+                </span>
+              ))}
           </h2>
           <p className="dds-end-sub" data-st>
-            Domain Dude <span className="dds-soft">· Your Digital Growth Partner.</span>
+            Domain Dude{" "}
+            <span className="dds-soft">· Your Digital Growth Partner.</span>
           </p>
           <div data-st>
             <MainButton label="Start your project" href="/contact-us" />

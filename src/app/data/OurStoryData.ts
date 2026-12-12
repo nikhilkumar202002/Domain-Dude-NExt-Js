@@ -6,6 +6,7 @@ export interface StoryService {
 export interface StoryChapter {
   id: string;
   marker: string;
+  icon: string;
   tag: string;
   title: string;
   soft?: string;
@@ -34,6 +35,7 @@ export const storyIntro = {
 export const storyChapters: StoryChapter[] = [
   {
     id: "dream",
+    icon: "M9 18h6 M10 21h4 M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z",
     marker: "2014",
     tag: "Where it began",
     title: "Four friends.",
@@ -45,6 +47,7 @@ export const storyChapters: StoryChapter[] = [
   },
   {
     id: "detour",
+    icon: "M6 20a2 2 0 1 0 0-4a2 2 0 1 0 0 4z M18 8a2 2 0 1 0 0-4a2 2 0 1 0 0 4z M6 16v-5a4 4 0 0 1 4-4h6 M18 8v5a4 4 0 0 1-4 4H8",
     marker: "The road",
     tag: "Challenges & learning",
     title: "Not always a smooth path.",
@@ -57,6 +60,7 @@ export const storyChapters: StoryChapter[] = [
   },
   {
     id: "rebrand",
+    icon: "M20 11a8 8 0 0 0-14.9-3.5 M4 4v4h4 M4 13a8 8 0 0 0 14.9 3.5 M20 20v-4h-4",
     marker: "2022",
     tag: "A new chapter",
     title: "The dream, reimagined.",
@@ -69,6 +73,7 @@ export const storyChapters: StoryChapter[] = [
   },
   {
     id: "growth",
+    icon: "M9 11a3 3 0 1 0 0-6a3 3 0 1 0 0 6z M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5 M17 11a2.5 2.5 0 1 0 0-5 M16 14.2c2.6.3 4.5 2 4.5 4.8",
     marker: "Growth",
     tag: "From freelance to team",
     title: "A growing digital team.",
@@ -80,6 +85,7 @@ export const storyChapters: StoryChapter[] = [
   },
   {
     id: "services",
+    icon: "M3.5 5H20.5V16H3.5Z M8 20h8 M12 16v4 M10 8.5l-2 2 2 2 M14 8.5l2 2-2 2",
     marker: "What we do",
     tag: "Empowering businesses through technology",
     title: "The right digital foundation.",
@@ -102,6 +108,7 @@ export const storyChapters: StoryChapter[] = [
   },
   {
     id: "women",
+    icon: "M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3A4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z",
     marker: "Her story",
     tag: "Women empowerment & entrepreneurship",
     title: "Motherhood is not a full stop.",
@@ -122,6 +129,7 @@ export const storyChapters: StoryChapter[] = [
   },
   {
     id: "vision",
+    icon: "M2.5 12s3.5-6.5 9.5-6.5s9.5 6.5 9.5 6.5s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z",
     marker: "Vision",
     tag: "Growing together",
     title: "Growth is never a straight line.",
@@ -140,6 +148,7 @@ export const storyChapters: StoryChapter[] = [
   },
   {
     id: "today",
+    icon: "M12 3l2.6 5.6l6.1.7l-4.5 4.2l1.2 6L12 16.6l-5.4 2.9l1.2-6l-4.5-4.2l6.1-.7z",
     marker: "Today",
     tag: "More than a digital solutions company",
     title: "Persistence. Reinvention.",
