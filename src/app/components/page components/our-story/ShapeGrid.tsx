@@ -10,12 +10,12 @@ type Props = {
 const TAU = Math.PI * 2;
 const RAYS = 9;
 const COMB = 0.55;
-const SPEED = 0.16;
+const SPEED = 0.11;
 const SPREAD = 1.1;
 const INTRO_SECONDS = 2.6;
 const TRAIL_DECAY = 0.9;
 const BOOST_DECAY = 0.94;
-const HOVER_HALO = 0.06;
+const HOVER_HALO = 0.045;
 const SECONDARY_SHARE = 0.37;
 
 const hash = (x: number, y: number) => {
@@ -164,9 +164,9 @@ const ShapeGrid = ({ play, className }: Props) => {
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
           const i = r * cols + c;
-          const phase = t * SPEED - radius[i] * SPREAD + 0.08 * Math.sin(angle[i] * 7 + t * 0.6);
+          const phase = t * SPEED - radius[i] * SPREAD + 0.06 * Math.sin(angle[i] * 7 + t * 0.4);
           let w = (0.5 - 0.5 * Math.cos(TAU * phase)) * ray[i];
-          w = smoothstep((w - 0.3) / 0.6) * mask[i] * intro;
+          w = smoothstep((w - 0.38) / 0.6) * 0.85 * mask[i] * intro;
           w += boost[i] * (0.45 + 0.55 * mask[i]) * (1 - 0.5 * w) * intro;
           boost[i] *= fade;
 
@@ -261,7 +261,7 @@ const ShapeGrid = ({ play, className }: Props) => {
       }
       pointer.col = col;
       pointer.row = row;
-      pointer.gain = 0.8;
+      pointer.gain = 0.6;
     };
 
     const resizeObserver = new ResizeObserver(() => {
