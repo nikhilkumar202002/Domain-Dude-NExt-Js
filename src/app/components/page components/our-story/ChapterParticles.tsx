@@ -8,7 +8,7 @@ type Props = {
 
 const SAMPLE = 240;
 const GAP = 4;
-const DOT = 2;
+const DOT = 2.6;
 const STAGGER = 0.7;
 const REACH = 150;
 const PUSH = 5200;

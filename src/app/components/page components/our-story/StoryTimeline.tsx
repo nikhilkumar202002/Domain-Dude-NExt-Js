@@ -364,7 +364,10 @@ const StoryTimeline = () => {
                   </h3>
 
                   {c.shift && (
-                    <div className="dds-shift" aria-label={c.shift.caption}>
+                    <div
+                      className={`dds-shift${c.shift.logo ? " is-logo" : ""}`}
+                      aria-label={c.shift.caption}
+                    >
                       <div className="dds-shift-row" aria-hidden="true">
                         <span className="dds-shift-from">{c.shift.from}</span>
                         <span className="dds-shift-arrow">
