@@ -604,8 +604,8 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
+  align-items: flex-end;
+  text-align: right;
   padding-top: clamp(96px, 10vw, 160px);
 }
 .dds-end-node {
@@ -639,6 +639,11 @@
 .dds-end-word > span {
   display: inline-block;
   transform-origin: left bottom;
+}
+@media (min-width: 1024px) {
+  .dds-end-word > span {
+    transform-origin: right bottom;
+  }
 }
 .dds-end-word:not(:last-child) {
   margin-right: 0.24em;
