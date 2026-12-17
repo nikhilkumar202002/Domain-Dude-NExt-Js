@@ -1,49 +1,55 @@
 "use client";
 
-import { useRef } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { portfolioData } from "../../../data/PortfolioData";
+import { useReducedMotion } from "framer-motion";
 import MainButton from "../../common/MainButton";
 import "./Home.css";
 
-// Even count so the 2-column grid has no orphan card
-const projects = portfolioData.slice(0, 8);
+type PortfolioVideo = {
+  id: string;
+  title: string;
+  video: string;
+  // The video's native resolution, so the card keeps the video's exact ratio
+  width: number;
+  height: number;
+};
 
-type Project = (typeof portfolioData)[number];
+const projects: PortfolioVideo[] = [
+  {
+    id: "video-petroplantico",
+    title: "Petroplantico",
+    video: "/videos/portfolio/petroplantico.mp4",
+    width: 2016,
+    height: 1512,
+  },
+  {
+    id: "video-pepal",
+    title: "Pepal",
+    video: "/videos/portfolio/pepal.mp4",
+    width: 2016,
+    height: 1512,
+  },
+];
 
-const PortfolioCard = ({ project }: { project: Project }) => {
-  const imageRef = useRef<HTMLDivElement>(null);
+const PortfolioCard = ({ project }: { project: PortfolioVideo }) => {
   const reduceMotion = useReducedMotion();
 
-  const { scrollYProgress } = useScroll({
-    target: imageRef,
-    offset: ["start end", "end start"],
-  });
-
-  // Inner layer is 124% tall, so ±9% of its height stays inside the frame
-  const y = useTransform(scrollYProgress, [0, 1], ["-9%", "9%"]);
-
   return (
-    <Link href="/works" className="portfolio-grid-card">
-      <div ref={imageRef} className="portfolio-grid-image">
-        <motion.div
-          className="portfolio-grid-parallax"
-          style={{ y: reduceMotion ? 0 : y }}
-        >
-          <Image
-            src={project.image}
-            alt={`${project.title} project`}
-            fill
-            sizes="(max-width: 720px) 100vw, 50vw"
-          />
-        </motion.div>
+    <Link href="/works" className="portfolio-grid-card" aria-label={`${project.title} project`}>
+      <div
+        className="portfolio-grid-image"
+        style={{ aspectRatio: `${project.width} / ${project.height}` }}
+      >
+        <video
+          src={project.video}
+          autoPlay={!reduceMotion}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+        />
         <span>View ↗</span>
-      </div>
-      <div className="portfolio-grid-card-content">
-        <h3>{project.title}</h3>
-        <p>{project.description}</p>
       </div>
     </Link>
   );
