@@ -25,6 +25,7 @@ import mihfaLogo from "../../../assets/client-logos/MIHFA.png";
 import nirthanjaliLogo from "../../../assets/client-logos/nirthanjali.png";
 import pantryLogo from "../../../assets/client-logos/pantry.png";
 import pepalLogo from "../../../assets/client-logos/pepal-main-logo.png";
+import antsclanLogo from "../../../assets/client-logos/antsclan-logo.png";
 import planPediaLogo from "../../../assets/client-logos/PLAN-PEDIA.png";
 import ruknAlkavangeLogo from "../../../assets/client-logos/RUKN-ALKAVANGE.png";
 import rysaClinicLogo from "../../../assets/client-logos/rysa.png";
@@ -46,6 +47,7 @@ const clients = [
   { name: "Arjun Associates", logo: arjunAssociatesLogo },
   { name: "Asfar Laundry", logo: asfarLaundryLogo },
   { name: "Blogtec Software", logo: blogtecLogo },
+  { name: "Antsclan", logo: antsclanLogo },
   { name: "Edu Plan", logo: eduPlanLogo },
   { name: "RYSA", logo: rysaClinicLogo },
   { name: "Aysha Kart", logo: ayshaKartLogo },

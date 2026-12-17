@@ -5,6 +5,7 @@ import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { portfolioData } from "../../../data/PortfolioData";
+import { portfolioVideos } from "../../../data/PortfolioVideos";
 import "./Portfolio.css";
 
 if (typeof window !== "undefined") {
@@ -94,6 +95,26 @@ const Portfoliolist = () => {
 </div>
 
           <div className="portfolio-card-wrapper grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 pt-20">
+            {portfolioVideos.map((item) => (
+              <div className="portfolio-card" key={item.id}>
+                <div className="portfolio-card-image">
+                  <video
+                    className="portfolio-card-video"
+                    src={item.video}
+                    style={{ aspectRatio: `${item.width} / ${item.height}` }}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-label={`${item.title} project video`}
+                  />
+                </div>
+                <div className="portfolio-card-content">
+                  <h3>{item.title}</h3>
+                </div>
+              </div>
+            ))}
             {portfolioData.map((item) => (
               <div className="portfolio-card" key={item.id}>
                 <div className="portfolio-card-image">

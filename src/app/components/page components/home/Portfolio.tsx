@@ -3,33 +3,10 @@
 import Link from "next/link";
 import { useReducedMotion } from "framer-motion";
 import MainButton from "../../common/MainButton";
+import { portfolioVideos, type PortfolioVideo } from "../../../data/PortfolioVideos";
 import "./Home.css";
 
-type PortfolioVideo = {
-  id: string;
-  title: string;
-  video: string;
-  // The video's native resolution, so the card keeps the video's exact ratio
-  width: number;
-  height: number;
-};
-
-const projects: PortfolioVideo[] = [
-  {
-    id: "video-petroplantico",
-    title: "Petroplantico",
-    video: "/videos/portfolio/petroplantico.mp4",
-    width: 2016,
-    height: 1512,
-  },
-  {
-    id: "video-pepal",
-    title: "Pepal",
-    video: "/videos/portfolio/pepal.mp4",
-    width: 2016,
-    height: 1512,
-  },
-];
+const projects = portfolioVideos;
 
 const PortfolioCard = ({ project }: { project: PortfolioVideo }) => {
   const reduceMotion = useReducedMotion();

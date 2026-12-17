@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# media kept off GitHub (videos are large; GitHub rejects files over 100 MB)
+# files already tracked before this rule stay tracked
+*.mp4
+*.zip
